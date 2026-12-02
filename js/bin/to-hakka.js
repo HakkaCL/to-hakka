@@ -21,7 +21,7 @@ import {
   getIpaText,
 } from "../src/index.js";
 
-const FORMATS = new Set(["hps", "ipa", "ipa-value", "ipa-chao"]);
+const FORMATS = new Set(["hpp", "hps", "ipa", "ipa-value", "ipa-chao"]);
 const IPA_STYLES = {
   ipa: "class",
   "ipa-value": "value",
@@ -29,7 +29,7 @@ const IPA_STYLES = {
 };
 
 const HELP = `usage: to-hakka [-h] [--version] [--inline]
-                 [--format {hps,ipa,ipa-value,ipa-chao}] [--json]
+                 [--format {hpp,hps,ipa,ipa-value,ipa-chao}] [--json]
                  text
 
 Convert Chinese text to Standard Huiyang Hakka (H++ / IPA).
@@ -41,8 +41,8 @@ options:
   -h, --help            show this help message and exit
   --version             show program's version number and exit
   --inline              annotate characters inline
-  --format {hps,ipa,ipa-value,ipa-chao}
-                        output phonetic format (default: hps)
+  --format {hpp,hps,ipa,ipa-value,ipa-chao}
+                        output phonetic format (default: hpp)
   --json                output JSON token list
 `;
 
@@ -54,7 +54,7 @@ function fail(message) {
 function parseArguments(argv) {
   let inline = false;
   let json = false;
-  let format = "hps";
+  let format = "hpp";
   let text = null;
   let endOfOptions = false;
 
@@ -118,7 +118,7 @@ function parseArguments(argv) {
 
   if (!FORMATS.has(format)) {
     return {
-      error: `argument --format: invalid choice: '${format}' (choose from 'hps', 'ipa', 'ipa-value', 'ipa-chao')`,
+      error: `argument --format: invalid choice: '${format}' (choose from 'hpp', 'hps', 'ipa', 'ipa-value', 'ipa-chao')`,
     };
   }
 
@@ -148,9 +148,7 @@ function main(argv) {
   }
 
   const { inline, json, format, text } = parsed;
-  const ipaStyle = FORMATS.has(format) && format !== "hps"
-    ? IPA_STYLES[format]
-    : null;
+  const ipaStyle = Object.hasOwn(IPA_STYLES, format) ? IPA_STYLES[format] : null;
 
   if (json) {
     const pairs =

@@ -26,7 +26,7 @@ import ToHakkaAPI, {
   getIpa,
   getIpaList,
   getIpaText,
-  hpsToIpa,
+  hppToIpa,
 } from "../src/index.js";
 
 const TEST_DIR = dirname(fileURLToPath(import.meta.url));
@@ -173,7 +173,7 @@ test("all G2P vectors match every conformance field", async (t) => {
       ).entries()) {
         assert.equal(ch, vector.hakka_list[pairIndex][0]);
         const hps = vector.hakka_list[pairIndex][1];
-        assert.equal(pron, hps === null ? null : hpsToIpa(hps, "chao"));
+        assert.equal(pron, hps === null ? null : hppToIpa(hps, "chao"));
       }
     });
   }
@@ -301,16 +301,16 @@ test("H++ to IPA formatting covers tones and syllabic nasals", () => {
     8: "5",
   });
 
-  assert.equal(hpsToIpa("tien1"), "tʰien1");
-  assert.equal(hpsToIpa("ngid7"), "ŋit7");
-  assert.equal(hpsToIpa("tien1", "value"), "tʰien⁴⁴");
-  assert.equal(hpsToIpa("tien1", "chao"), "tʰien˦˦");
-  assert.equal(hpsToIpa("m1"), "m̩1");
-  assert.equal(hpsToIpa("n3", "value"), "n̩³¹");
-  assert.equal(hpsToIpa("ng2", "chao"), "ŋ̍˩˩");
-  assert.equal(hpsToIpa("  "), "");
-  assert.equal(hpsToIpa("a9"), "a9");
-  assert.throws(() => hpsToIpa("a1", "bogus"), RangeError);
+  assert.equal(hppToIpa("tien1"), "tʰien1");
+  assert.equal(hppToIpa("ngid7"), "ŋit7");
+  assert.equal(hppToIpa("tien1", "value"), "tʰien⁴⁴");
+  assert.equal(hppToIpa("tien1", "chao"), "tʰien˦˦");
+  assert.equal(hppToIpa("m1"), "m̩1");
+  assert.equal(hppToIpa("n3", "value"), "n̩³¹");
+  assert.equal(hppToIpa("ng2", "chao"), "ŋ̍˩˩");
+  assert.equal(hppToIpa("  "), "");
+  assert.equal(hppToIpa("a9"), "a9");
+  assert.throws(() => hppToIpa("a1", "bogus"), RangeError);
 });
 
 test("default export exposes the complete API", () => {
@@ -320,7 +320,7 @@ test("default export exposes the complete API", () => {
   assert.equal(ToHakkaAPI.getHakkaList, getHakkaList);
   assert.equal(ToHakkaAPI.getHakkaCandidates, getHakkaCandidates);
   assert.equal(ToHakkaAPI.getIpa, getIpa);
-  assert.equal(ToHakkaAPI.hpsToIpa, hpsToIpa);
+  assert.equal(ToHakkaAPI.hppToIpa, hppToIpa);
   assert.equal(ToHakkaAPI.ToHakka, ToHakka);
   assert.equal(ToHakkaAPI.customize, customize);
   assert.equal(ToHakkaAPI.getHakka("𠊎係客家人"), "ngai2 he5 hag7 ga1 ngin2");

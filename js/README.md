@@ -63,14 +63,14 @@ ToHakkaAPI.getHakka("𠊎係客家人");
 | Function | Returns | Description |
 | --- | --- | --- |
 | `getHakka(text)` | `string` | Space-separated H++ syllables for recognized characters. |
-| `getHakkaText(text)` | `string` | Input text annotated inline as `字(hps)`; unrecognized characters are kept as-is. |
+| `getHakkaText(text)` | `string` | Input text annotated inline as `字(hpp)`; unrecognized characters are kept as-is. |
 | `getHakkaList(text)` | `[string, string \| null][]` | Per-character `[char, primary pronunciation]` pairs. |
 | `getHakkaCandidates(text)` | `[string, string[]][]` | Per-character `[char, candidate pronunciations]`; the first candidate is the primary reading. |
 | `getIpa(text, toneStyle?)` | `string` | Space-separated IPA syllables. |
 | `getIpaText(text, toneStyle?)` | `string` | Input text annotated inline as `字[ipa]`. |
 | `getIpaList(text, toneStyle?)` | `[string, string \| null][]` | Per-character `[char, ipa]` pairs. |
 | `customize(entries)` | `ToHakka` | New converter with custom word/character entries. |
-| `hpsToIpa(syllable, toneStyle?)` | `string` | Convert one H++ syllable to IPA. |
+| `hppToIpa(syllable, toneStyle?)` | `string` | Convert one H++ syllable to IPA. |
 | `HUIYANG_TONE_VALUES` | `Readonly<Record<string, string>>` | Tone class to tone value mapping (`1 -> "44"`, etc.). |
 | `VERSION` | `string` | Package version. |
 | `ToHakka` | `class` | Converter class for custom tables and reusable instances. |
@@ -84,9 +84,9 @@ characters such as `𠊎` (U+2028E) count as one character.
 
 | Value | Example | Output |
 | --- | --- | --- |
-| `"class"` (default) | `hpsToIpa("tien1")` | `tʰien1` |
-| `"value"` | `hpsToIpa("tien1", "value")` | `tʰien⁴⁴` |
-| `"chao"` | `hpsToIpa("tien1", "chao")` | `tʰien˦˦` |
+| `"class"` (default) | `hppToIpa("tien1")` | `tʰien1` |
+| `"value"` | `hppToIpa("tien1", "value")` | `tʰien⁴⁴` |
+| `"chao"` | `hppToIpa("tien1", "chao")` | `tʰien˦˦` |
 
 An unsupported tone style throws a `RangeError`.
 
@@ -173,12 +173,12 @@ to-hakka "日頭月光" --json
 | Option | Description |
 | --- | --- |
 | `--inline` | Annotate characters inline instead of printing a syllable list. |
-| `--format hps` | H++ output (default). |
+| `--format hpp` | H++ output (default). |
 | `--format ipa` | IPA with tone classes. |
 | `--format ipa-value` | IPA with superscript tone values. |
 | `--format ipa-chao` | IPA with Chao tone letters. |
 | `--json` | Emit the per-character token list as JSON. |
-| `--version` | Print `to-hakka 0.1.0`. |
+| `--version` | Print `to-hakka 0.1.1`. |
 | `--help` | Print usage information. |
 
 ## TypeScript

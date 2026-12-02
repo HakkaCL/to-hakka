@@ -90,7 +90,7 @@ function translate(text, table) {
  * @returns {string} The IPA representation, or `""` for blank input.
  * @throws {RangeError} If `toneStyle` is not one of the three supported styles.
  */
-export function hpsToIpa(syllable, toneStyle = "class") {
+export function hppToIpa(syllable, toneStyle = "class") {
   if (!TONE_STYLES.has(toneStyle)) {
     throw new RangeError(
       `Unsupported toneStyle ${JSON.stringify(toneStyle)}; expected 'class', 'value', or 'chao'`,
@@ -122,19 +122,19 @@ export function hpsToIpa(syllable, toneStyle = "class") {
   } else {
     let onset = "";
     let rest = base;
-    for (const [hpsOnset, ipaOnset] of ONSETS) {
-      if (rest.startsWith(hpsOnset)) {
+    for (const [hppOnset, ipaOnset] of ONSETS) {
+      if (rest.startsWith(hppOnset)) {
         onset = ipaOnset;
-        rest = rest.slice(hpsOnset.length);
+        rest = rest.slice(hppOnset.length);
         break;
       }
     }
 
     let coda = "";
-    for (const [hpsCoda, ipaCoda] of CODAS) {
-      if (rest.endsWith(hpsCoda) && Array.from(rest).length > hpsCoda.length) {
+    for (const [hppCoda, ipaCoda] of CODAS) {
+      if (rest.endsWith(hppCoda) && Array.from(rest).length > hppCoda.length) {
         coda = ipaCoda;
-        rest = rest.slice(0, -hpsCoda.length);
+        rest = rest.slice(0, -hppCoda.length);
         break;
       }
     }
@@ -161,3 +161,6 @@ export function hpsToIpa(syllable, toneStyle = "class") {
   }
   return segment + translate(toneValue, CHAO);
 }
+
+/** Backward-compatible alias for {@link hppToIpa}. */
+export const hpsToIpa = hppToIpa;

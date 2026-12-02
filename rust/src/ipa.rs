@@ -101,14 +101,14 @@ fn chao_digit(c: char) -> char {
 /// # Examples
 ///
 /// ```
-/// use to_hakka::{hps_to_ipa, ToneStyle};
+/// use to_hakka::{hpp_to_ipa, ToneStyle};
 ///
-/// assert_eq!(hps_to_ipa("tien1", ToneStyle::Class), "tʰien1");
-/// assert_eq!(hps_to_ipa("tien1", ToneStyle::Value), "tʰien⁴⁴");
-/// assert_eq!(hps_to_ipa("tien1", ToneStyle::Chao), "tʰien˦˦");
-/// assert_eq!(hps_to_ipa("m1", ToneStyle::Value), "m̩⁴⁴");
+/// assert_eq!(hpp_to_ipa("tien1", ToneStyle::Class), "tʰien1");
+/// assert_eq!(hpp_to_ipa("tien1", ToneStyle::Value), "tʰien⁴⁴");
+/// assert_eq!(hpp_to_ipa("tien1", ToneStyle::Chao), "tʰien˦˦");
+/// assert_eq!(hpp_to_ipa("m1", ToneStyle::Value), "m̩⁴⁴");
 /// ```
-pub fn hps_to_ipa(syllable: &str, tone_style: ToneStyle) -> String {
+pub fn hpp_to_ipa(syllable: &str, tone_style: ToneStyle) -> String {
     let s = syllable.trim();
     if s.is_empty() {
         return String::new();
@@ -133,8 +133,8 @@ pub fn hps_to_ipa(syllable: &str, tone_style: ToneStyle) -> String {
     } else {
         let mut onset_ipa = "";
         let mut rest = base;
-        for &(hps_onset, ipa_onset) in ONSETS {
-            if let Some(after_onset) = rest.strip_prefix(hps_onset) {
+        for &(hpp_onset, ipa_onset) in ONSETS {
+            if let Some(after_onset) = rest.strip_prefix(hpp_onset) {
                 onset_ipa = ipa_onset;
                 rest = after_onset;
                 break;
@@ -142,8 +142,8 @@ pub fn hps_to_ipa(syllable: &str, tone_style: ToneStyle) -> String {
         }
 
         let mut coda_ipa = "";
-        for &(hps_coda, ipa_coda) in CODAS {
-            if let Some(before_coda) = rest.strip_suffix(hps_coda) {
+        for &(hpp_coda, ipa_coda) in CODAS {
+            if let Some(before_coda) = rest.strip_suffix(hpp_coda) {
                 if !before_coda.is_empty() {
                     coda_ipa = ipa_coda;
                     rest = before_coda;
@@ -179,4 +179,9 @@ pub fn hps_to_ipa(syllable: &str, tone_style: ToneStyle) -> String {
     let mut out = seg;
     out.push_str(&rendered);
     out
+}
+
+/// Backward-compatible alias for [`hpp_to_ipa`].
+pub fn hps_to_ipa(syllable: &str, tone_style: ToneStyle) -> String {
+    hpp_to_ipa(syllable, tone_style)
 }

@@ -78,7 +78,7 @@ export declare const HUIYANG_TONE_VALUES: Readonly<
 >;
 
 /** Package version. */
-export declare const VERSION: "0.1.0";
+export declare const VERSION: "0.1.1";
 
 /**
  * Convert a single Standard Huiyang H++ syllable to IPA.
@@ -88,10 +88,13 @@ export declare const VERSION: "0.1.0";
  *   superscript tone values, and `"chao"` emits Chao tone letters.
  * @throws {RangeError} If `toneStyle` is not supported.
  */
-export declare function hpsToIpa(
+export declare function hppToIpa(
   syllable: string,
   toneStyle?: ToneStyle,
 ): string;
+
+/** Backward-compatible alias of {@link hppToIpa}. */
+export declare const hpsToIpa: typeof hppToIpa;
 
 /**
  * Standard Huiyang Hakka text-to-romanization converter.
@@ -174,6 +177,7 @@ export interface ToHakkaAPI {
   readonly VERSION: typeof VERSION;
   readonly HUIYANG_TONE_VALUES: typeof HUIYANG_TONE_VALUES;
   readonly ToHakka: typeof ToHakka;
+  readonly hppToIpa: typeof hppToIpa;
   readonly hpsToIpa: typeof hpsToIpa;
   readonly getHakkaList: typeof getHakkaList;
   readonly getHakkaText: typeof getHakkaText;

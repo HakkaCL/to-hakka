@@ -19,9 +19,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--inline", action="store_true", help="Annotate characters inline")
     parser.add_argument(
         "--format",
-        choices=("hps", "ipa", "ipa-value", "ipa-chao"),
-        default="hps",
-        help="Output phonetic format (default: hps)",
+        choices=("hpp", "hps", "ipa", "ipa-value", "ipa-chao"),
+        default="hpp",
+        help="Output phonetic format (default: hpp)",
     )
     parser.add_argument("--json", action="store_true", help="Output JSON token list")
     return parser
@@ -32,7 +32,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.json:
-        if args.format == "hps":
+        if args.format in ("hpp", "hps"):
             pairs = to_hakka.get_hakka_list(args.text)
         else:
             style = {"ipa": "class", "ipa-value": "value", "ipa-chao": "chao"}[args.format]
@@ -46,7 +46,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         return 0
 
-    if args.format == "hps":
+    if args.format in ("hpp", "hps"):
         out = to_hakka.get_hakka_text(args.text) if args.inline else to_hakka.get_hakka(args.text)
     else:
         style = {"ipa": "class", "ipa-value": "value", "ipa-chao": "chao"}[args.format]

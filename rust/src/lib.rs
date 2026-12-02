@@ -29,7 +29,7 @@ pub use converter::{
     customize, get_hakka, get_hakka_candidates, get_hakka_list, get_hakka_text, get_ipa,
     get_ipa_list, get_ipa_text, ToHakka,
 };
-pub use ipa::{hps_to_ipa, huiyang_tone_value, ToneStyle};
+pub use ipa::{hpp_to_ipa, hps_to_ipa, huiyang_tone_value, ToneStyle};
 
 /// The version of this crate, taken from `Cargo.toml`.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

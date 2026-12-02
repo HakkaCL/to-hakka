@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from functools import lru_cache
 from pathlib import Path
 
-from to_hakka.ipa import hps_to_ipa
+from to_hakka.ipa import hpp_to_ipa
 
 _DATA_DIR = Path(__file__).resolve().parent / "data"
 
@@ -153,7 +153,7 @@ class ToHakka:
         return out
 
     def get_hakka_list(self, text: str) -> list[tuple[str, str | None]]:
-        """Convert `text` into per-character `(char, hps_ext | None)` pairs."""
+        """Convert `text` into per-character `(char, hpp | None)` pairs."""
         return [
             (ch, cands[0] if cands else None)
             for ch, cands in self.get_hakka_candidates(text)
@@ -178,7 +178,7 @@ class ToHakka:
     ) -> list[tuple[str, str | None]]:
         """Convert `text` into per-character `(char, ipa | None)` pairs."""
         return [
-            (ch, hps_to_ipa(pron, tone_style=tone_style) if pron is not None else None)
+            (ch, hpp_to_ipa(pron, tone_style=tone_style) if pron is not None else None)
             for ch, pron in self.get_hakka_list(text)
         ]
 

@@ -93,7 +93,7 @@ assert_eq!(get_hakka("唔"), "m1");
 | `get_ipa(text, style)` | Space-separated IPA syllables |
 | `get_ipa_text(text, style)` | Inline `字[ipa]` annotation |
 | `get_ipa_list(text, style)` | `Vec<(char, Option<String>)>` |
-| `hps_to_ipa(syllable, style)` | Convert one H++ syllable |
+| `hpp_to_ipa(syllable, style)` | Convert one H++ syllable |
 | `customize(entries)` | New converter with overrides |
 
 `ToneStyle::Class` keeps the tone digit, `ToneStyle::Value` uses superscript five-level values, and `ToneStyle::Chao` uses Chao tone letters. `huiyang_tone_value(tone)` exposes the six tone-class values directly.

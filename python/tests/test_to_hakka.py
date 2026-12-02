@@ -62,11 +62,12 @@ def test_ipa_styles() -> None:
     assert to_hakka.get_ipa("天人", tone_style="value") == "tʰien⁴⁴ ŋin¹¹"
     assert to_hakka.get_ipa("天人", tone_style="chao") == "tʰien˦˦ ŋin˩˩"
     assert to_hakka.get_ipa_text("天人", tone_style="value") == "天[tʰien⁴⁴]人[ŋin¹¹]"
-    assert to_hakka.hps_to_ipa("m1", tone_style="value") == "m̩⁴⁴"
+    assert to_hakka.hpp_to_ipa("m1", tone_style="value") == "m̩⁴⁴"
+    assert to_hakka.hpp_to_ipa("ng2", tone_style="chao") == "ŋ̍˩˩"
     assert to_hakka.hps_to_ipa("ng2", tone_style="chao") == "ŋ̍˩˩"
 
     with pytest.raises(ValueError, match="Unsupported tone_style"):
-        to_hakka.hps_to_ipa("tien1", tone_style="invalid")
+        to_hakka.hpp_to_ipa("tien1", tone_style="invalid")
 
 
 def test_customize_overrides() -> None:

@@ -44,7 +44,7 @@ _CODAS: tuple[tuple[str, str], ...] = (
 )
 
 
-def hps_to_ipa(syllable: str, *, tone_style: str = "class") -> str:
+def hpp_to_ipa(syllable: str, *, tone_style: str = "class") -> str:
     """Convert a Standard Huiyang H++ syllable to IPA.
 
     Args:
@@ -75,16 +75,16 @@ def hps_to_ipa(syllable: str, *, tone_style: str = "class") -> str:
     else:
         onset_ipa = ""
         rest = base
-        for hps_on, ipa_on in _ONSETS:
-            if rest.startswith(hps_on):
+        for hpp_on, ipa_on in _ONSETS:
+            if rest.startswith(hpp_on):
                 onset_ipa = ipa_on
-                rest = rest[len(hps_on) :]
+                rest = rest[len(hpp_on) :]
                 break
         coda_ipa = ""
-        for hps_co, ipa_co in _CODAS:
-            if rest.endswith(hps_co) and len(rest) > len(hps_co):
+        for hpp_co, ipa_co in _CODAS:
+            if rest.endswith(hpp_co) and len(rest) > len(hpp_co):
                 coda_ipa = ipa_co
-                rest = rest[: -len(hps_co)]
+                rest = rest[: -len(hpp_co)]
                 break
         nuc = rest.replace("ii", "ɿ")
         seg = onset_ipa + nuc + coda_ipa
@@ -99,3 +99,8 @@ def hps_to_ipa(syllable: str, *, tone_style: str = "class") -> str:
     if tone_style == "value":
         return seg + tv.translate(_SUPERSCRIPT)
     return seg + tv.translate(_CHAO)
+
+
+def hps_to_ipa(syllable: str, *, tone_style: str = "class") -> str:
+    """Backward-compatible alias for `hpp_to_ipa`."""
+    return hpp_to_ipa(syllable, tone_style=tone_style)

@@ -7,6 +7,7 @@
 
 import {
   HUIYANG_TONE_VALUES,
+  hppToIpa,
   hpsToIpa,
 } from "./ipa.js";
 import {
@@ -22,7 +23,7 @@ import {
 } from "./converter.js";
 
 /** Package version, kept in sync with `package.json`. */
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 
 /**
  * The default export mirrors the named API so that both of these work:
@@ -36,6 +37,7 @@ const ToHakkaAPI = Object.freeze({
   VERSION,
   HUIYANG_TONE_VALUES,
   ToHakka,
+  hppToIpa,
   hpsToIpa,
   getHakkaList,
   getHakkaText,
@@ -58,6 +60,7 @@ export {
   getIpa,
   getIpaList,
   getIpaText,
+  hppToIpa,
   hpsToIpa,
 };
 

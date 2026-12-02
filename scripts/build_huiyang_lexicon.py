@@ -416,7 +416,7 @@ def build_lexicon(
 
     js_bundle = {
         "dialect": "huiyang",
-        "scheme": "hps_ext",
+        "scheme": "hpp",
         "tones": {
             "1": "44",
             "2": "11",

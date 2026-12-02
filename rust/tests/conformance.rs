@@ -3,7 +3,7 @@
 
 use to_hakka::{
     customize, get_hakka, get_hakka_candidates, get_hakka_list, get_hakka_text, get_ipa,
-    get_ipa_list, get_ipa_text, hps_to_ipa, huiyang_tone_value, ToHakka, ToneStyle,
+    get_ipa_list, get_ipa_text, hpp_to_ipa, huiyang_tone_value, ToHakka, ToneStyle,
 };
 
 struct Case {
@@ -394,16 +394,17 @@ fn custom_cases_and_none_deletion() {
 
 #[test]
 fn ipa_syllable_and_tone_helpers() {
-    assert_eq!(hps_to_ipa("tien1", ToneStyle::Class), "tʰien1");
-    assert_eq!(hps_to_ipa("tien1", ToneStyle::Value), "tʰien⁴⁴");
-    assert_eq!(hps_to_ipa("tien1", ToneStyle::Chao), "tʰien˦˦");
-    assert_eq!(hps_to_ipa("m1", ToneStyle::Value), "m̩⁴⁴");
-    assert_eq!(hps_to_ipa("n3", ToneStyle::Class), "n̩3");
-    assert_eq!(hps_to_ipa("ng2", ToneStyle::Chao), "ŋ̍˩˩");
-    assert_eq!(hps_to_ipa("ngid7", ToneStyle::Class), "ŋit7");
-    assert_eq!(hps_to_ipa("  ngid7  ", ToneStyle::Value), "ŋit¹");
-    assert_eq!(hps_to_ipa("", ToneStyle::Chao), "");
-    assert_eq!(hps_to_ipa("1", ToneStyle::Class), "1");
+    assert_eq!(hpp_to_ipa("tien1", ToneStyle::Class), "tʰien1");
+    assert_eq!(hpp_to_ipa("tien1", ToneStyle::Value), "tʰien⁴⁴");
+    assert_eq!(hpp_to_ipa("tien1", ToneStyle::Chao), "tʰien˦˦");
+    assert_eq!(hpp_to_ipa("m1", ToneStyle::Value), "m̩⁴⁴");
+    assert_eq!(hpp_to_ipa("n3", ToneStyle::Class), "n̩3");
+    assert_eq!(hpp_to_ipa("ng2", ToneStyle::Chao), "ŋ̍˩˩");
+    assert_eq!(hpp_to_ipa("ngid7", ToneStyle::Class), "ŋit7");
+    assert_eq!(hpp_to_ipa("  ngid7  ", ToneStyle::Value), "ŋit¹");
+    assert_eq!(hpp_to_ipa("", ToneStyle::Chao), "");
+    assert_eq!(hpp_to_ipa("1", ToneStyle::Class), "1");
+    assert_eq!(to_hakka::hps_to_ipa("tien1", ToneStyle::Class), "tʰien1");
 
     assert_eq!(huiyang_tone_value("1"), Some("44"));
     assert_eq!(huiyang_tone_value("2"), Some("11"));

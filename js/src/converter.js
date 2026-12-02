@@ -9,7 +9,7 @@
  */
 
 import huiyangData from "../data/huiyang.json" with { type: "json" };
-import { hpsToIpa } from "./ipa.js";
+import { hppToIpa } from "./ipa.js";
 
 function codePointLength(text) {
   let length = 0;
@@ -374,7 +374,7 @@ export class ToHakka {
   }
 
   /**
-   * Convert `text` into per-character `(char, hpsExt | null)` pairs.
+   * Convert `text` into per-character `(char, hpp | null)` pairs.
    *
    * @param {string} text
    * @returns {Array<[string, string | null]>}
@@ -429,7 +429,7 @@ export class ToHakka {
     for (const [ch, pron] of this.getHakkaList(text)) {
       result.push([
         ch,
-        pron === null ? null : hpsToIpa(pron, toneStyle),
+        pron === null ? null : hppToIpa(pron, toneStyle),
       ]);
     }
     return result;

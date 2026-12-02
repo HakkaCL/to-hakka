@@ -9,7 +9,7 @@
 use std::collections::HashMap;
 use std::sync::{Arc, OnceLock};
 
-use crate::ipa::{hps_to_ipa, ToneStyle};
+use crate::ipa::{hpp_to_ipa, ToneStyle};
 
 #[derive(Debug)]
 struct Tables {
@@ -318,7 +318,7 @@ impl ToHakka {
         out
     }
 
-    /// Convert `text` into per-character `(char, hps_ext | None)` pairs.
+    /// Convert `text` into per-character `(char, hpp | None)` pairs.
     ///
     /// The first candidate from [`ToHakka::get_hakka_candidates`] is used.
     pub fn get_hakka_list(&self, text: &str) -> Vec<(char, Option<String>)> {
@@ -359,7 +359,7 @@ impl ToHakka {
         self.get_hakka_list(text)
             .into_iter()
             .map(|(ch, pron)| {
-                let ipa = pron.map(|pron| hps_to_ipa(pron.as_str(), tone_style));
+                let ipa = pron.map(|pron| hpp_to_ipa(pron.as_str(), tone_style));
                 (ch, ipa)
             })
             .collect()
@@ -408,7 +408,7 @@ pub fn get_hakka_candidates(text: &str) -> Vec<(char, Vec<String>)> {
     default_converter().get_hakka_candidates(text)
 }
 
-/// Convert `text` into `(char, hps_ext | None)` pairs using the default converter.
+/// Convert `text` into `(char, hpp | None)` pairs using the default converter.
 pub fn get_hakka_list(text: &str) -> Vec<(char, Option<String>)> {
     default_converter().get_hakka_list(text)
 }
