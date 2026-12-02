@@ -1,6 +1,6 @@
 # to-hakka
 
-**標準惠陽腔客家話漢字轉拼音工具庫｜Standardized Chinese-to-Hakka Romanization (Standard Huiyang Hakka)**
+**客家話漢字轉拼音工具｜Chinese-to-Hakka Romanization (Standard Huiyang Hakka)**
 
 本倉庫為單一 Monorepo，提供 Python、JavaScript/TypeScript 與 Rust 三端零依賴套件，採用**標準惠陽腔**與**客家語拼音擴展方案（HPS-Ext）**：
 
