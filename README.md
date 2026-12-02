@@ -1,0 +1,92 @@
+# to-hakka
+
+**標準惠陽腔客家話漢字轉拼音工具庫｜Standardized Chinese-to-Hakka Romanization (Standard Huiyang Hakka)**
+
+本倉庫為單一 Monorepo，提供 Python、JavaScript/TypeScript 與 Rust 三端零依賴套件，採用**標準惠陽腔**與**客家語拼音擴展方案（HPS-Ext）**：
+
+| 生態 | 套件名 | 目錄 |
+|---|---|---|
+| **Python (PyPI)** | `to-hakka`（`import to_hakka` + CLI `to-hakka`） | [`python/`](python/) |
+| **JavaScript / TypeScript (npm)** | `to-hakka`（ESM + `.d.ts` + CLI `to-hakka`） | [`js/`](js/) |
+| **Rust (crates.io)** | `to-hakka`（純標準庫 Crate） | [`rust/`](rust/) |
+
+> 若需全 229 個客家方言點查字查詞、跨點比較、多方案音韻互轉與連讀變調引擎，請見姊妹倉庫 [`HakkaCL/hakka`](https://github.com/HakkaCL/hakka)。
+
+---
+
+## 標準惠陽腔音系概要
+
+詳見 [docs/huiyang-standard.md](docs/huiyang-standard.md)：
+
+- **六調**：`1` 陰平（44）、`2` 陽平（11）、`3` 上聲（31）、`5` 去聲（53）、`7` 陰入（1）、`8` 陽入（5）
+- **聲母（17，含零聲母）**：`b p m f v / d t n l / g k ng h / z c s / ∅`（泥來分立）
+- **核心韻類**：三四等保留 `ien`/`ied`（天 `tien1`、月 `ngied8`）、遇合三知章組讀 `u`（豬 `zu1`、書 `su1`）、流攝讀 `eu`（頭 `teu2`、狗 `geu3`、歐 `eu1`）、古濁去歸去聲 `5`（病 `piang5`、飯 `fan5`）
+- **內置詞庫**：11,855 字、26,348 詞、3,068 組簡繁對照（繁簡輸入無縫支援，詞級正向最大匹配多音字消歧，總體積約 770 KB–990 KB）
+
+---
+
+## 快速上手
+
+### Python
+
+```python
+import to_hakka
+
+to_hakka.get_hakka("𠊎係客家人")         # 'ngai2 he5 hag7 ga1 ngin2'
+to_hakka.get_hakka("日头月光")           # 'ngid7 teu2 ngied8 gong1'（簡繁一致）
+to_hakka.get_hakka_text("日頭，食飯！")   # '日(ngid7)頭(teu2)，食(sid8)飯(fan5)！'
+to_hakka.get_hakka_list("食飯")          # [('食', 'sid8'), ('飯', 'fan5')]
+to_hakka.get_hakka_candidates("食")      # [('食', ['sid8', 'ci5'])]
+
+to_hakka.get_ipa("天人", tone_style="value")  # 'tʰien⁴⁴ ŋin¹¹'
+to_hakka.get_ipa("天人", tone_style="chao")   # 'tʰien˦˦ ŋin˩˩'
+
+# 自訂詞典覆寫
+custom = to_hakka.customize({"唔係": "m2 he5", "客家話": "hag7 ga1 fa5"})
+custom.get_hakka("唔係客家話")            # 'm2 he5 hag7 ga1 fa5'
+```
+
+### JavaScript / TypeScript
+
+```js
+import { getHakka, getHakkaText, getHakkaList, getIpa, customize } from "to-hakka";
+
+getHakka("𠊎係客家人");              // 'ngai2 he5 hag7 ga1 ngin2'
+getHakkaText("日頭，食飯！");        // '日(ngid7)頭(teu2)，食(sid8)飯(fan5)！'
+getIpa("天人", "value");            // 'tʰien⁴⁴ ŋin¹¹'
+customize({ 唔係: "m2 he5", 客家話: "hag7 ga1 fa5" }).getHakka("唔係客家話"); // 'm2 he5 hag7 ga1 fa5'
+```
+
+### Rust
+
+```rust
+use to_hakka::{get_hakka, get_hakka_text, get_ipa, ToneStyle};
+
+assert_eq!(get_hakka("𠊎係客家人"), "ngai2 he5 hag7 ga1 ngin2");
+assert_eq!(get_hakka_text("日頭"), "日(ngid7)頭(teu2)");
+assert_eq!(get_ipa("天人", ToneStyle::Value), "tʰien⁴⁴ ŋin¹¹");
+```
+
+### CLI
+
+```bash
+to-hakka "𠊎係客家人，今日食飯！"
+to-hakka "𠊎係客家人，今日食飯！" --inline
+to-hakka "天人" --format ipa-value
+```
+
+---
+
+## 詞庫與測試向量重建
+
+```bash
+python3 scripts/build_huiyang_lexicon.py
+python3 scripts/export_spec_vectors.py
+```
+
+---
+
+## 授權
+
+- **程式碼**：[MIT License](LICENSE)
+- **內置詞庫資料**：詳見 [NOTICE.md](NOTICE.md)

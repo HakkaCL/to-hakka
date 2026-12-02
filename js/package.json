@@ -1,0 +1,53 @@
+{
+  "name": "to-hakka",
+  "version": "0.1.0",
+  "description": "Chinese text to Standard Huiyang Hakka romanization (HPS-Ext) and IPA.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "bin": {
+    "to-hakka": "./bin/to-hakka.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    },
+    "./data/huiyang.json": "./data/huiyang.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "types",
+    "bin",
+    "data/huiyang.json",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HakkaCL/to-hakka.git",
+    "directory": "js"
+  },
+  "keywords": [
+    "hakka",
+    "huiyang",
+    "hps",
+    "ipa",
+    "romanization",
+    "chinese",
+    "linguistics",
+    "nlp",
+    "traditional-chinese",
+    "simplified-chinese"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "dependencies": {}
+}

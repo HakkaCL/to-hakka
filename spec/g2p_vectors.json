@@ -1,0 +1,452 @@
+{
+  "cases": [
+    {
+      "input": "𠊎係客家人",
+      "hakka": "ngai2 he5 hag7 ga1 ngin2",
+      "hakka_text": "𠊎(ngai2)係(he5)客(hag7)家(ga1)人(ngin2)",
+      "hakka_list": [
+        [
+          "𠊎",
+          "ngai2"
+        ],
+        [
+          "係",
+          "he5"
+        ],
+        [
+          "客",
+          "hag7"
+        ],
+        [
+          "家",
+          "ga1"
+        ],
+        [
+          "人",
+          "ngin2"
+        ]
+      ],
+      "ipa_class": "ŋai2 he5 hak7 ka1 ŋin2",
+      "ipa_value": "ŋai¹¹ he⁵³ hak¹ ka⁴⁴ ŋin¹¹",
+      "ipa_chao": "ŋai˩˩ he˥˧ hak˩ ka˦˦ ŋin˩˩"
+    },
+    {
+      "input": "日頭月光",
+      "hakka": "ngid7 teu2 ngied8 gong1",
+      "hakka_text": "日(ngid7)頭(teu2)月(ngied8)光(gong1)",
+      "hakka_list": [
+        [
+          "日",
+          "ngid7"
+        ],
+        [
+          "頭",
+          "teu2"
+        ],
+        [
+          "月",
+          "ngied8"
+        ],
+        [
+          "光",
+          "gong1"
+        ]
+      ],
+      "ipa_class": "ŋit7 tʰeu2 ŋiet8 koŋ1",
+      "ipa_value": "ŋit¹ tʰeu¹¹ ŋiet⁵ koŋ⁴⁴",
+      "ipa_chao": "ŋit˩ tʰeu˩˩ ŋiet˥ koŋ˦˦"
+    },
+    {
+      "input": "日头月光",
+      "hakka": "ngid7 teu2 ngied8 gong1",
+      "hakka_text": "日(ngid7)头(teu2)月(ngied8)光(gong1)",
+      "hakka_list": [
+        [
+          "日",
+          "ngid7"
+        ],
+        [
+          "头",
+          "teu2"
+        ],
+        [
+          "月",
+          "ngied8"
+        ],
+        [
+          "光",
+          "gong1"
+        ]
+      ],
+      "ipa_class": "ŋit7 tʰeu2 ŋiet8 koŋ1",
+      "ipa_value": "ŋit¹ tʰeu¹¹ ŋiet⁵ koŋ⁴⁴",
+      "ipa_chao": "ŋit˩ tʰeu˩˩ ŋiet˥ koŋ˦˦"
+    },
+    {
+      "input": "日頭，食飯！",
+      "hakka": "ngid7 teu2 sid8 fan5",
+      "hakka_text": "日(ngid7)頭(teu2)，食(sid8)飯(fan5)！",
+      "hakka_list": [
+        [
+          "日",
+          "ngid7"
+        ],
+        [
+          "頭",
+          "teu2"
+        ],
+        [
+          "，",
+          null
+        ],
+        [
+          "食",
+          "sid8"
+        ],
+        [
+          "飯",
+          "fan5"
+        ],
+        [
+          "！",
+          null
+        ]
+      ],
+      "ipa_class": "ŋit7 tʰeu2 sit8 fan5",
+      "ipa_value": "ŋit¹ tʰeu¹¹ sit⁵ fan⁵³",
+      "ipa_chao": "ŋit˩ tʰeu˩˩ sit˥ fan˥˧"
+    },
+    {
+      "input": "發夢",
+      "hakka": "bod7 mung5",
+      "hakka_text": "發(bod7)夢(mung5)",
+      "hakka_list": [
+        [
+          "發",
+          "bod7"
+        ],
+        [
+          "夢",
+          "mung5"
+        ]
+      ],
+      "ipa_class": "pot7 muŋ5",
+      "ipa_value": "pot¹ muŋ⁵³",
+      "ipa_chao": "pot˩ muŋ˥˧"
+    },
+    {
+      "input": "發燒",
+      "hakka": "fad7 sau1",
+      "hakka_text": "發(fad7)燒(sau1)",
+      "hakka_list": [
+        [
+          "發",
+          "fad7"
+        ],
+        [
+          "燒",
+          "sau1"
+        ]
+      ],
+      "ipa_class": "fat7 sau1",
+      "ipa_value": "fat¹ sau⁴⁴",
+      "ipa_chao": "fat˩ sau˦˦"
+    },
+    {
+      "input": "發",
+      "hakka": "fad7",
+      "hakka_text": "發(fad7)",
+      "hakka_list": [
+        [
+          "發",
+          "fad7"
+        ]
+      ],
+      "ipa_class": "fat7",
+      "ipa_value": "fat¹",
+      "ipa_chao": "fat˩"
+    },
+    {
+      "input": "分數",
+      "hakka": "fun5 su5",
+      "hakka_text": "分(fun5)數(su5)",
+      "hakka_list": [
+        [
+          "分",
+          "fun5"
+        ],
+        [
+          "數",
+          "su5"
+        ]
+      ],
+      "ipa_class": "fun5 su5",
+      "ipa_value": "fun⁵³ su⁵³",
+      "ipa_chao": "fun˥˧ su˥˧"
+    },
+    {
+      "input": "分辨",
+      "hakka": "fun1 pien5",
+      "hakka_text": "分(fun1)辨(pien5)",
+      "hakka_list": [
+        [
+          "分",
+          "fun1"
+        ],
+        [
+          "辨",
+          "pien5"
+        ]
+      ],
+      "ipa_class": "fun1 pʰien5",
+      "ipa_value": "fun⁴⁴ pʰien⁵³",
+      "ipa_chao": "fun˦˦ pʰien˥˧"
+    },
+    {
+      "input": "分",
+      "hakka": "fun1",
+      "hakka_text": "分(fun1)",
+      "hakka_list": [
+        [
+          "分",
+          "fun1"
+        ]
+      ],
+      "ipa_class": "fun1",
+      "ipa_value": "fun⁴⁴",
+      "ipa_chao": "fun˦˦"
+    },
+    {
+      "input": "歐洲",
+      "hakka": "eu1 ziu1",
+      "hakka_text": "歐(eu1)洲(ziu1)",
+      "hakka_list": [
+        [
+          "歐",
+          "eu1"
+        ],
+        [
+          "洲",
+          "ziu1"
+        ]
+      ],
+      "ipa_class": "eu1 tsiu1",
+      "ipa_value": "eu⁴⁴ tsiu⁴⁴",
+      "ipa_chao": "eu˦˦ tsiu˦˦"
+    },
+    {
+      "input": "欧洲",
+      "hakka": "eu1 ziu1",
+      "hakka_text": "欧(eu1)洲(ziu1)",
+      "hakka_list": [
+        [
+          "欧",
+          "eu1"
+        ],
+        [
+          "洲",
+          "ziu1"
+        ]
+      ],
+      "ipa_class": "eu1 tsiu1",
+      "ipa_value": "eu⁴⁴ tsiu⁴⁴",
+      "ipa_chao": "eu˦˦ tsiu˦˦"
+    },
+    {
+      "input": "唔好食",
+      "hakka": "m1 hau3 sid8",
+      "hakka_text": "唔(m1)好(hau3)食(sid8)",
+      "hakka_list": [
+        [
+          "唔",
+          "m1"
+        ],
+        [
+          "好",
+          "hau3"
+        ],
+        [
+          "食",
+          "sid8"
+        ]
+      ],
+      "ipa_class": "m̩1 hau3 sit8",
+      "ipa_value": "m̩⁴⁴ hau³¹ sit⁵",
+      "ipa_chao": "m̩˦˦ hau˧˩ sit˥"
+    },
+    {
+      "input": "你聽我講",
+      "hakka": "ni3 tang5 ngo1 gong3",
+      "hakka_text": "你(ni3)聽(tang5)我(ngo1)講(gong3)",
+      "hakka_list": [
+        [
+          "你",
+          "ni3"
+        ],
+        [
+          "聽",
+          "tang5"
+        ],
+        [
+          "我",
+          "ngo1"
+        ],
+        [
+          "講",
+          "gong3"
+        ]
+      ],
+      "ipa_class": "ni3 tʰaŋ5 ŋo1 koŋ3",
+      "ipa_value": "ni³¹ tʰaŋ⁵³ ŋo⁴⁴ koŋ³¹",
+      "ipa_chao": "ni˧˩ tʰaŋ˥˧ ŋo˦˦ koŋ˧˩"
+    },
+    {
+      "input": "腦袋老人藍天南面",
+      "hakka": "nau3 toi5 lau3 ngin2 lam2 tien1 nam2 mien5",
+      "hakka_text": "腦(nau3)袋(toi5)老(lau3)人(ngin2)藍(lam2)天(tien1)南(nam2)面(mien5)",
+      "hakka_list": [
+        [
+          "腦",
+          "nau3"
+        ],
+        [
+          "袋",
+          "toi5"
+        ],
+        [
+          "老",
+          "lau3"
+        ],
+        [
+          "人",
+          "ngin2"
+        ],
+        [
+          "藍",
+          "lam2"
+        ],
+        [
+          "天",
+          "tien1"
+        ],
+        [
+          "南",
+          "nam2"
+        ],
+        [
+          "面",
+          "mien5"
+        ]
+      ],
+      "ipa_class": "nau3 tʰoi5 lau3 ŋin2 lam2 tʰien1 nam2 mien5",
+      "ipa_value": "nau³¹ tʰoi⁵³ lau³¹ ŋin¹¹ lam¹¹ tʰien⁴⁴ nam¹¹ mien⁵³",
+      "ipa_chao": "nau˧˩ tʰoi˥˧ lau˧˩ ŋin˩˩ lam˩˩ tʰien˦˦ nam˩˩ mien˥˧"
+    },
+    {
+      "input": "豬書頭狗病",
+      "hakka": "zu1 su1 teu2 geu3 piang5",
+      "hakka_text": "豬(zu1)書(su1)頭(teu2)狗(geu3)病(piang5)",
+      "hakka_list": [
+        [
+          "豬",
+          "zu1"
+        ],
+        [
+          "書",
+          "su1"
+        ],
+        [
+          "頭",
+          "teu2"
+        ],
+        [
+          "狗",
+          "geu3"
+        ],
+        [
+          "病",
+          "piang5"
+        ]
+      ],
+      "ipa_class": "tsu1 su1 tʰeu2 keu3 pʰiaŋ5",
+      "ipa_value": "tsu⁴⁴ su⁴⁴ tʰeu¹¹ keu³¹ pʰiaŋ⁵³",
+      "ipa_chao": "tsu˦˦ su˦˦ tʰeu˩˩ keu˧˩ pʰiaŋ˥˧"
+    },
+    {
+      "input": "Hello 客家話 123！",
+      "hakka": "hag7 ga1 va5",
+      "hakka_text": "Hello 客(hag7)家(ga1)話(va5) 123！",
+      "hakka_list": [
+        [
+          "H",
+          null
+        ],
+        [
+          "e",
+          null
+        ],
+        [
+          "l",
+          null
+        ],
+        [
+          "l",
+          null
+        ],
+        [
+          "o",
+          null
+        ],
+        [
+          " ",
+          null
+        ],
+        [
+          "客",
+          "hag7"
+        ],
+        [
+          "家",
+          "ga1"
+        ],
+        [
+          "話",
+          "va5"
+        ],
+        [
+          " ",
+          null
+        ],
+        [
+          "1",
+          null
+        ],
+        [
+          "2",
+          null
+        ],
+        [
+          "3",
+          null
+        ],
+        [
+          "！",
+          null
+        ]
+      ],
+      "ipa_class": "hak7 ka1 va5",
+      "ipa_value": "hak¹ ka⁴⁴ va⁵³",
+      "ipa_chao": "hak˩ ka˦˦ va˥˧"
+    }
+  ],
+  "custom_cases": [
+    {
+      "overrides": {
+        "唔": "m2",
+        "客家話": "hag7 ga1 fa5"
+      },
+      "input": "唔係客家話",
+      "hakka": "m1 he5 hag7 ga1 fa5"
+    }
+  ]
+}

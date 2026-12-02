@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "to-hakka"
+version = "0.1.0"
+description = "Standardized Chinese-to-Hakka romanization (Standard Huiyang Hakka, HPS-Ext & IPA) with word-level disambiguation."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "HakkaCL Contributors"},
+]
+keywords = [
+    "hakka",
+    "huiyang",
+    "pinyin",
+    "g2p",
+    "romanization",
+    "ipa",
+    "chinese",
+    "nlp",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+to-hakka = "to_hakka.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/HakkaCL/to-hakka"
+Repository = "https://github.com/HakkaCL/to-hakka"
+Issues = "https://github.com/HakkaCL/to-hakka/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+to_hakka = ["py.typed", "data/huiyang_chars.tsv", "data/huiyang_words.tsv", "data/simp_trad.tsv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
