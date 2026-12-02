@@ -11,6 +11,12 @@ It performs word-level forward maximum matching over an embedded lexicon to disa
 
 ## Installation
 
+```bash
+cargo add to-hakka
+```
+
+Or add it directly to `Cargo.toml`:
+
 ```toml
 [dependencies]
 to-hakka = "0.1"

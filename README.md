@@ -1,16 +1,36 @@
 # to-hakka
 
+[![PyPI](https://img.shields.io/pypi/v/to-hakka)](https://pypi.org/project/to-hakka/)
+[![npm](https://img.shields.io/npm/v/to-hakka)](https://www.npmjs.com/package/to-hakka)
+[![crates.io](https://img.shields.io/crates/v/to-hakka)](https://crates.io/crates/to-hakka)
+[![CI](https://github.com/HakkaCL/to-hakka/actions/workflows/ci.yml/badge.svg)](https://github.com/HakkaCL/to-hakka/actions/workflows/ci.yml)
+
 **客家話漢字轉拼音工具｜Chinese-to-Hakka Romanization (Standard Huiyang Hakka)**
 
 本倉庫為單一 Monorepo，提供 Python、JavaScript/TypeScript 與 Rust 三端零依賴套件，採用**標準惠陽腔**與**客家語拼音擴展方案（HPS-Ext）**：
 
 | 生態 | 套件名 | 目錄 |
 |---|---|---|
-| **Python (PyPI)** | `to-hakka`（`import to_hakka` + CLI `to-hakka`） | [`python/`](python/) |
-| **JavaScript / TypeScript (npm)** | `to-hakka`（ESM + `.d.ts` + CLI `to-hakka`） | [`js/`](js/) |
-| **Rust (crates.io)** | `to-hakka`（純標準庫 Crate） | [`rust/`](rust/) |
+| **Python (PyPI)** | [`to-hakka`](https://pypi.org/project/to-hakka/)（`import to_hakka` + CLI `to-hakka`） | [`python/`](python/) |
+| **JavaScript / TypeScript (npm)** | [`to-hakka`](https://www.npmjs.com/package/to-hakka)（ESM + `.d.ts` + CLI `to-hakka`） | [`js/`](js/) |
+| **Rust (crates.io)** | [`to-hakka`](https://crates.io/crates/to-hakka)（純標準庫 Crate） | [`rust/`](rust/) |
 
 > 若需全 229 個客家方言點查字查詞、跨點比較、多方案音韻互轉與連讀變調引擎，請見姊妹倉庫 [`HakkaCL/hakka`](https://github.com/HakkaCL/hakka)。
+
+---
+
+## 快速安裝
+
+```bash
+# Python（含 CLI）
+pip install to-hakka
+
+# JavaScript / TypeScript（含 CLI，或以 npx to-hakka 直接試用）
+npm install to-hakka
+
+# Rust
+cargo add to-hakka
+```
 
 ---
 
