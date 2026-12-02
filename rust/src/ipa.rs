@@ -7,9 +7,10 @@
 //! [`ToneStyle::Chao`].
 
 /// How a HPS-Ext tone digit should be rendered in IPA.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum ToneStyle {
     /// Keep the tone class digit, for example `tʰien1`.
+    #[default]
     Class,
     /// Use the Huiyang five-level tone value with superscript digits,
     /// for example `tʰien⁴⁴`.
@@ -17,12 +18,6 @@ pub enum ToneStyle {
     /// Use the Huiyang five-level tone value with Chao tone letters,
     /// for example `tʰien˦˦`.
     Chao,
-}
-
-impl Default for ToneStyle {
-    fn default() -> Self {
-        Self::Class
-    }
 }
 
 /// Return the Standard Huiyang five-level tone value for a tone class.

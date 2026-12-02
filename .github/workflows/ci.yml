@@ -29,7 +29,7 @@ jobs:
           python -m pip install --upgrade pip build
           pip install -e "./python[dev]"
       - name: Lint with ruff
-        run: ruff check python/src python/tests scripts
+        run: ruff check --config python/pyproject.toml python/src python/tests scripts
       - name: Test with pytest
         run: pytest python/tests -v
       - name: Verify Python package build
@@ -72,4 +72,4 @@ jobs:
           cargo test --doc
       - name: Verify crate packaging
         working-directory: rust
-        run: cargo package --list
+        run: cargo package --allow-dirty --list

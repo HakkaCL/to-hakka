@@ -8,12 +8,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "python/src"))
-
-import to_hakka  # noqa: E402
 
 
 def main() -> None:
+    sys.path.insert(0, str(ROOT / "python/src"))
+    import to_hakka
     texts = [
         "𠊎係客家人",
         "日頭月光",

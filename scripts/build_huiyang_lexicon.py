@@ -122,7 +122,7 @@ def build_simp_trad_map(char_tables_dir: Path) -> dict[str, str]:
         rows = load_tsv(tsv)
         if not rows:
             continue
-        ck = list(rows[0].keys())[0]
+        ck = next(iter(rows[0].keys()))
         by_pron_trad: dict[str, list[str]] = defaultdict(list)
         by_pron_simp: dict[str, list[str]] = defaultdict(list)
         for r in rows:
@@ -165,7 +165,7 @@ def build_n_onset_char_set(
             continue
         seen: dict[str, set[str]] = defaultdict(set)
         rows = load_tsv(path)
-        ck = list(rows[0].keys())[0]
+        ck = next(iter(rows[0].keys()))
         for r in rows:
             on = r.get("聲母", "")
             if on in ("n", "l"):
@@ -263,9 +263,9 @@ def build_lexicon(
 
     # 2. Gather candidate chars across HK + Huiyang tables to classify n/l
     raw_chars = load_tsv(hk_char_path)
-    ck_hk = list(raw_chars[0].keys())[0]
+    ck_hk = next(iter(raw_chars[0].keys()))
     raw_words = load_tsv(hk_word_path)
-    wk_hk = list(raw_words[0].keys())[0]
+    wk_hk = next(iter(raw_words[0].keys()))
 
     candidate_chars: set[str] = {r[ck_hk].strip() for r in raw_chars if len(r[ck_hk].strip()) == 1}
     for r in raw_words:
@@ -273,7 +273,7 @@ def build_lexicon(
             candidate_chars.add(ch)
     for path in (ds_char_path, hy87_char_path, hd_char_path):
         rows = load_tsv(path)
-        ck = list(rows[0].keys())[0]
+        ck = next(iter(rows[0].keys()))
         for r in rows:
             ch = r[ck].strip()
             if len(ch) == 1:
@@ -301,13 +301,13 @@ def build_lexicon(
             continue
         if len(word) == len(raw_syls):
             fixed_syls = []
-            for ch, syl in zip(word, raw_syls):
+            for ch, syl in zip(word, raw_syls, strict=True):
                 ns = restore_n_onset(syl) if ch in n_onset_chars else syl
                 if ns != syl:
                     word_n_tokens_restored += 1
                 fixed_syls.append(ns)
             pron = " ".join(fixed_syls)
-            for ch, syl in zip(word, fixed_syls):
+            for ch, syl in zip(word, fixed_syls, strict=True):
                 word_char_freq[ch][syl] += 1
         else:
             pron = " ".join(raw_syls)
@@ -320,7 +320,7 @@ def build_lexicon(
     hy_extra_chars: dict[str, list[str]] = defaultdict(list)
     for path in (ds_char_path, hy87_char_path, hd_char_path):
         rows = load_tsv(path)
-        ck = list(rows[0].keys())[0]
+        ck = next(iter(rows[0].keys()))
         for r in rows:
             ch = r[ck].strip()
             if len(ch) != 1 or not r["客拼"].strip():
@@ -366,7 +366,13 @@ def build_lexicon(
         wf = word_char_freq.get(ch, Counter())
         hs = hy_support.get(ch, Counter())
 
-        def sort_key(item: tuple[int, str]) -> tuple[int, int, int, int]:
+        def sort_key(
+            item: tuple[int, str],
+            *,
+            override: str | None = override,
+            wf: Counter[str] = wf,
+            hs: Counter[str] = hs,
+        ) -> tuple[int, int, int, int]:
             idx, p = item
             is_override = 0 if (override and p == override) else 1
             return (is_override, -wf.get(p, 0), -hs.get(p, 0), idx)
