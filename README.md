@@ -5,7 +5,7 @@
 [![crates.io](https://img.shields.io/crates/v/to-hakka)](https://crates.io/crates/to-hakka)
 [![CI](https://github.com/HakkaCL/to-hakka/actions/workflows/ci.yml/badge.svg)](https://github.com/HakkaCL/to-hakka/actions/workflows/ci.yml)
 
-**客家話漢字轉拼音工具｜Chinese-to-Hakka Romanization (Standard Huiyang Hakka)**
+**客家話漢字轉拼音工具程式庫｜Hakka Character-to-Romanization Library**
 
 本倉庫為單一 Monorepo，提供 Python、JavaScript/TypeScript 與 Rust 三端零依賴套件，採用**標準惠陽腔**與**擴展客家語拼音方案**（簡稱**擴展客拼**，H++）：
 
