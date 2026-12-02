@@ -1,7 +1,7 @@
 # to-hakka
 
 Chinese text to **Standard Huiyang Hakka** romanization in
-HPS-Ext, with IPA output. Pure ESM, zero runtime dependencies, Unicode
+Hakka Pinyin System Extended (H++), with IPA output. Pure ESM, zero runtime dependencies, Unicode
 code-point safe.
 
 ## Installation
@@ -62,7 +62,7 @@ ToHakkaAPI.getHakka("𠊎係客家人");
 
 | Function | Returns | Description |
 | --- | --- | --- |
-| `getHakka(text)` | `string` | Space-separated HPS-Ext syllables for recognized characters. |
+| `getHakka(text)` | `string` | Space-separated H++ syllables for recognized characters. |
 | `getHakkaText(text)` | `string` | Input text annotated inline as `字(hps)`; unrecognized characters are kept as-is. |
 | `getHakkaList(text)` | `[string, string \| null][]` | Per-character `[char, primary pronunciation]` pairs. |
 | `getHakkaCandidates(text)` | `[string, string[]][]` | Per-character `[char, candidate pronunciations]`; the first candidate is the primary reading. |
@@ -70,7 +70,7 @@ ToHakkaAPI.getHakka("𠊎係客家人");
 | `getIpaText(text, toneStyle?)` | `string` | Input text annotated inline as `字[ipa]`. |
 | `getIpaList(text, toneStyle?)` | `[string, string \| null][]` | Per-character `[char, ipa]` pairs. |
 | `customize(entries)` | `ToHakka` | New converter with custom word/character entries. |
-| `hpsToIpa(syllable, toneStyle?)` | `string` | Convert one HPS-Ext syllable to IPA. |
+| `hpsToIpa(syllable, toneStyle?)` | `string` | Convert one H++ syllable to IPA. |
 | `HUIYANG_TONE_VALUES` | `Readonly<Record<string, string>>` | Tone class to tone value mapping (`1 -> "44"`, etc.). |
 | `VERSION` | `string` | Package version. |
 | `ToHakka` | `class` | Converter class for custom tables and reusable instances. |
@@ -173,7 +173,7 @@ to-hakka "日頭月光" --json
 | Option | Description |
 | --- | --- |
 | `--inline` | Annotate characters inline instead of printing a syllable list. |
-| `--format hps` | HPS-Ext output (default). |
+| `--format hps` | H++ output (default). |
 | `--format ipa` | IPA with tone classes. |
 | `--format ipa-value` | IPA with superscript tone values. |
 | `--format ipa-chao` | IPA with Chao tone letters. |

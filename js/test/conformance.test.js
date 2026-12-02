@@ -291,7 +291,7 @@ test("Unicode astral characters are handled as single code points", () => {
   assert.equal(mapOnly.getHakka("客"), "kag7");
 });
 
-test("HPS-Ext to IPA formatting covers tones and syllabic nasals", () => {
+test("H++ to IPA formatting covers tones and syllabic nasals", () => {
   assert.deepEqual(HUIYANG_TONE_VALUES, {
     1: "44",
     2: "11",
@@ -326,7 +326,7 @@ test("default export exposes the complete API", () => {
   assert.equal(ToHakkaAPI.getHakka("𠊎係客家人"), "ngai2 he5 hag7 ga1 ngin2");
 });
 
-test("CLI: --inline HPS output matches the library", () => {
+test("CLI: --inline H++ output matches the library", () => {
   const text = "𠊎係客家人，今日食飯！";
   const result = runCli(text, "--inline");
   assert.equal(result.status, 0, result.stderr);
@@ -353,7 +353,7 @@ test("CLI: --format and --json modes", async (t) => {
     assert.equal(result.stdout, `${getIpaText(text, "chao")}\n`);
   });
 
-  await t.test("--json HPS", () => {
+  await t.test("--json H++", () => {
     const text = "日頭月光";
     const result = runCli(text, "--json");
     assert.equal(result.status, 0, result.stderr);

@@ -32,7 +32,7 @@ const HELP = `usage: to-hakka [-h] [--version] [--inline]
                  [--format {hps,ipa,ipa-value,ipa-chao}] [--json]
                  text
 
-Convert Chinese text to Standard Huiyang Hakka (HPS-Ext / IPA).
+Convert Chinese text to Standard Huiyang Hakka (H++ / IPA).
 
 positional arguments:
   text                  Input Chinese text (Traditional or Simplified)

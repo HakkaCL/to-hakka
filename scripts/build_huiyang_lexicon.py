@@ -78,7 +78,7 @@ NL_MCPDICT_VARIETIES: tuple[str, ...] = (
 
 
 def normalize_huiyang_syllable(syl: str) -> str:
-    """Apply base Standard Huiyang normalization (glottal `'iu` -> `eu`) to one HPS-Ext syllable."""
+    """Apply base Standard Huiyang normalization (glottal `'iu` -> `eu`) to one H++ syllable."""
     s = syl.strip()
     if not s:
         return s

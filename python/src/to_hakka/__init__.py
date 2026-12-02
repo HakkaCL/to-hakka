@@ -1,4 +1,4 @@
-"""to-hakka — Standardized Chinese-to-Hakka romanization (Standard Huiyang Hakka, HPS-Ext)."""
+"""to-hakka — Standardized Chinese-to-Hakka romanization (Standard Huiyang Hakka, H++)."""
 
 from __future__ import annotations
 

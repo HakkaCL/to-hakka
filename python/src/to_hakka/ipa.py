@@ -1,4 +1,4 @@
-"""Self-contained HPS-Ext -> IPA formatter for Standard Huiyang Hakka."""
+"""Self-contained H++ -> IPA formatter for Standard Huiyang Hakka."""
 
 from __future__ import annotations
 
@@ -45,10 +45,10 @@ _CODAS: tuple[tuple[str, str], ...] = (
 
 
 def hps_to_ipa(syllable: str, *, tone_style: str = "class") -> str:
-    """Convert a Standard Huiyang HPS-Ext syllable to IPA.
+    """Convert a Standard Huiyang H++ syllable to IPA.
 
     Args:
-        syllable: Single HPS-Ext syllable (e.g. ``"tien1"``, ``"ngid7"``, ``"m1"``).
+        syllable: Single H++ syllable (e.g. ``"tien1"``, ``"ngid7"``, ``"m1"``).
         tone_style: ``"class"`` (``tʰien1``), ``"value"`` (``tʰien⁴⁴``),
             or ``"chao"`` (``tʰien˦˦``).
     """

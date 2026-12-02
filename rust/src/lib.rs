@@ -1,6 +1,6 @@
 //! Standardized Chinese-to-Hakka romanization for Standard Huiyang Hakka.
 //!
-//! `to-hakka` converts Han text to HPS-Ext romanization or IPA. It accepts
+//! `to-hakka` converts Han text to H++ romanization or IPA. It accepts
 //! both traditional and simplified Chinese, applies forward maximum matching
 //! over an embedded word lexicon to disambiguate polyphonic characters, and
 //! exposes per-character candidates for downstream processing.

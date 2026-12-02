@@ -1,5 +1,5 @@
 /**
- * Self-contained HPS-Ext -> IPA formatter for Standard Huiyang Hakka.
+ * Self-contained H++ -> IPA formatter for Standard Huiyang Hakka.
  *
  * This is a direct port of `python/src/to_hakka/ipa.py`.  It intentionally
  * keeps the same onset/coda ordering and the same tone handling so that every
@@ -69,7 +69,7 @@ const CODAS = Object.freeze([
 const TONE_STYLES = new Set(["class", "value", "chao"]);
 
 // Python's str.isdigit() also accepts several non-ASCII digit characters.
-// HPS uses ASCII 1-8, but matching the reference here keeps edge cases equal.
+// H++ uses ASCII 1-8, but matching the reference here keeps edge cases equal.
 const PYTHON_DIGIT = /^[\p{Nd}\u00b2\u00b3\u00b9\u2070-\u2079\u2080-\u2089]$/u;
 
 function translate(text, table) {
@@ -81,7 +81,7 @@ function translate(text, table) {
 }
 
 /**
- * Convert a single Standard Huiyang HPS-Ext syllable to IPA.
+ * Convert a single Standard Huiyang H++ syllable to IPA.
  *
  * @param {string} syllable A syllable such as `"tien1"`, `"ngid7"` or `"m1"`.
  * @param {"class" | "value" | "chao"} [toneStyle="class"] Tone rendering style:

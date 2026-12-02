@@ -239,7 +239,7 @@ impl ToHakka {
         None
     }
 
-    /// Convert `text` into per-character `(char, candidates)` pairs in HPS-Ext.
+    /// Convert `text` into per-character `(char, candidates)` pairs in H++.
     ///
     /// A word match contributes one candidate per position from each word
     /// reading whose syllable count matches the word length. Character
@@ -328,7 +328,7 @@ impl ToHakka {
             .collect()
     }
 
-    /// Annotate `text` inline with HPS-Ext readings, for example
+    /// Annotate `text` inline with H++ readings, for example
     /// `今(gim1)日(ngid7)`.
     pub fn get_hakka_text(&self, text: &str) -> String {
         let mut out = String::new();
@@ -343,7 +343,7 @@ impl ToHakka {
         out
     }
 
-    /// Return space-separated HPS-Ext syllables for recognized characters.
+    /// Return space-separated H++ syllables for recognized characters.
     pub fn get_hakka(&self, text: &str) -> String {
         let mut parts: Vec<String> = Vec::new();
         for (_, pron) in self.get_hakka_list(text) {
@@ -413,12 +413,12 @@ pub fn get_hakka_list(text: &str) -> Vec<(char, Option<String>)> {
     default_converter().get_hakka_list(text)
 }
 
-/// Annotate `text` inline with HPS-Ext readings using the default converter.
+/// Annotate `text` inline with H++ readings using the default converter.
 pub fn get_hakka_text(text: &str) -> String {
     default_converter().get_hakka_text(text)
 }
 
-/// Return space-separated HPS-Ext syllables using the default converter.
+/// Return space-separated H++ syllables using the default converter.
 pub fn get_hakka(text: &str) -> String {
     default_converter().get_hakka(text)
 }

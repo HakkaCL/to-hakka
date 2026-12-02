@@ -4,7 +4,7 @@ Standardized Chinese-to-Hakka romanization for **Standard Huiyang Hakka**, writt
 
 The crate converts traditional or simplified Han text to:
 
-- **HPS-Ext** — Hakka Pinyin System Extended (`ngai2 he5 hag7 ga1 ngin2`)
+- **Hakka Pinyin System Extended (H++)** — 擴展客拼 (`ngai2 he5 hag7 ga1 ngin2`)
 - **IPA** — class digits, five-level tone values, or Chao tone letters
 
 It performs word-level forward maximum matching over an embedded lexicon to disambiguate polyphonic characters, and supports per-character candidate inspection and custom overrides.
@@ -28,7 +28,7 @@ to-hakka = "0.1"
 use to_hakka::{get_hakka, get_hakka_text, get_ipa, get_ipa_list, ToneStyle};
 
 fn main() {
-    // Space-separated HPS-Ext syllables.
+    // Space-separated H++ syllables.
     assert_eq!(get_hakka("𠊎係客家人"), "ngai2 he5 hag7 ga1 ngin2");
 
     // Inline annotation.
@@ -86,14 +86,14 @@ assert_eq!(get_hakka("唔"), "m1");
 
 | Function | Result |
 | --- | --- |
-| `get_hakka(text)` | Space-separated HPS-Ext syllables |
+| `get_hakka(text)` | Space-separated H++ syllables |
 | `get_hakka_text(text)` | Inline `字(pron)` annotation |
 | `get_hakka_list(text)` | `Vec<(char, Option<String>)>` |
 | `get_hakka_candidates(text)` | `Vec<(char, Vec<String>)>` of all readings |
 | `get_ipa(text, style)` | Space-separated IPA syllables |
 | `get_ipa_text(text, style)` | Inline `字[ipa]` annotation |
 | `get_ipa_list(text, style)` | `Vec<(char, Option<String>)>` |
-| `hps_to_ipa(syllable, style)` | Convert one HPS-Ext syllable |
+| `hps_to_ipa(syllable, style)` | Convert one H++ syllable |
 | `customize(entries)` | New converter with overrides |
 
 `ToneStyle::Class` keeps the tone digit, `ToneStyle::Value` uses superscript five-level values, and `ToneStyle::Chao` uses Chao tone letters. `huiyang_tone_value(tone)` exposes the six tone-class values directly.

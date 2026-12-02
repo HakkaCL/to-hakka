@@ -1,12 +1,12 @@
-//! HPS-Ext to IPA conversion for Standard Huiyang Hakka.
+//! H++ to IPA conversion for Standard Huiyang Hakka.
 //!
-//! HPS-Ext syllables are made of an optional onset, a nucleus, an optional
+//! H++ syllables are made of an optional onset, a nucleus, an optional
 //! coda, and an optional tone digit. The IPA output keeps the tone digit in
 //! [`ToneStyle::Class`], expands it to a five-level contour in
 //! [`ToneStyle::Value`], or renders that contour with Chao letters in
 //! [`ToneStyle::Chao`].
 
-/// How a HPS-Ext tone digit should be rendered in IPA.
+/// How a H++ tone digit should be rendered in IPA.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum ToneStyle {
     /// Keep the tone class digit, for example `tʰien1`.
@@ -93,7 +93,7 @@ fn chao_digit(c: char) -> char {
     }
 }
 
-/// Convert one Standard Huiyang HPS-Ext syllable to IPA.
+/// Convert one Standard Huiyang H++ syllable to IPA.
 ///
 /// The input may contain surrounding whitespace. A trailing ASCII tone digit
 /// is optional and is rendered according to `tone_style`.

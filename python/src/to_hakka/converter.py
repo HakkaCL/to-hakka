@@ -109,7 +109,7 @@ class ToHakka:
         return None
 
     def get_hakka_candidates(self, text: str) -> list[tuple[str, list[str]]]:
-        """Convert `text` into per-character `(char, candidates)` pairs in HPS-Ext."""
+        """Convert `text` into per-character `(char, candidates)` pairs in H++."""
         out: list[tuple[str, list[str]]] = []
         n = len(text)
         i = 0
@@ -160,7 +160,7 @@ class ToHakka:
         ]
 
     def get_hakka_text(self, text: str) -> str:
-        """Annotate `text` inline with HPS-Ext readings: ``今(gim1)日(ngid7)``."""
+        """Annotate `text` inline with H++ readings: ``今(gim1)日(ngid7)``."""
         parts: list[str] = []
         for ch, pron in self.get_hakka_list(text):
             if pron is not None:
@@ -170,7 +170,7 @@ class ToHakka:
         return "".join(parts)
 
     def get_hakka(self, text: str) -> str:
-        """Return space-separated HPS-Ext syllables for recognized characters in `text`."""
+        """Return space-separated H++ syllables for recognized characters in `text`."""
         return " ".join(pron for _, pron in self.get_hakka_list(text) if pron is not None)
 
     def get_ipa_list(

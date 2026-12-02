@@ -144,10 +144,10 @@ export class ToHakka {
    *
    * Options-object form:
    * @param {Record<string, string | string[]> | Map<string, string | string[]>} [options.chars]
-   *   Character -> HPS-Ext reading(s). `options.chars` replaces the built-in
+   *   Character -> H++ reading(s). `options.chars` replaces the built-in
    *   character table; it is not merged with it.
    * @param {Record<string, string | string[]> | Map<string, string | string[]>} [options.words]
-   *   Word -> primary HPS-Ext reading, or an array of readings (the first is
+   *   Word -> primary H++ reading, or an array of readings (the first is
    *   primary). `options.words` replaces the built-in word table.
    * @param {Record<string, string[]> | Map<string, string[]>} [options.wordVariants]
    *   Extra word readings. The built-in word table already stores its variants
@@ -298,7 +298,7 @@ export class ToHakka {
   }
 
   /**
-   * Convert `text` into per-character `(char, candidates)` pairs in HPS-Ext.
+   * Convert `text` into per-character `(char, candidates)` pairs in H++.
    *
    * @param {string} text
    * @returns {Array<[string, string[]]>}
@@ -388,7 +388,7 @@ export class ToHakka {
   }
 
   /**
-   * Annotate `text` inline with HPS-Ext readings: `今(gim1)日(ngid7)`.
+   * Annotate `text` inline with H++ readings: `今(gim1)日(ngid7)`.
    *
    * @param {string} text
    * @returns {string}
@@ -402,7 +402,7 @@ export class ToHakka {
   }
 
   /**
-   * Return space-separated HPS-Ext syllables for recognized characters.
+   * Return space-separated H++ syllables for recognized characters.
    *
    * @param {string} text
    * @returns {string}

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "to-hakka"
 version = "0.1.0"
-description = "Standardized Chinese-to-Hakka romanization (Standard Huiyang Hakka, HPS-Ext & IPA) with word-level disambiguation."
+description = "Standardized Chinese-to-Hakka romanization (Standard Huiyang Hakka, H++ & IPA) with word-level disambiguation."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"

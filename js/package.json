@@ -1,7 +1,7 @@
 {
   "name": "to-hakka",
   "version": "0.1.0",
-  "description": "Chinese text to Standard Huiyang Hakka romanization (HPS-Ext) and IPA.",
+  "description": "Chinese text to Standard Huiyang Hakka romanization (H++) and IPA.",
   "type": "module",
   "license": "MIT",
   "main": "./src/index.js",

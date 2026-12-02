@@ -12,7 +12,7 @@ import to_hakka
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="to-hakka",
-        description="Convert Chinese text to Standard Huiyang Hakka (HPS-Ext / IPA).",
+        description="Convert Chinese text to Standard Huiyang Hakka (H++ / IPA).",
     )
     parser.add_argument("--version", action="version", version=f"to-hakka {to_hakka.__version__}")
     parser.add_argument("text", help="Input Chinese text (Traditional or Simplified)")

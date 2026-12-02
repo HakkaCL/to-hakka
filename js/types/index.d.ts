@@ -2,7 +2,7 @@
  * Type declarations for `to-hakka`.
  *
  * Standard Huiyang Hakka conversion between Chinese text,
- * HPS-Ext romanization, and IPA.
+ * H++ romanization, and IPA.
  */
 
 /** Tone rendering style accepted by the IPA helpers. */
@@ -17,7 +17,7 @@ export type HakkaCandidatePair = [char: string, candidates: string[]];
 /**
  * A custom entry value.
  *
- * - `string`: a single HPS-Ext pronunciation (syllables separated by spaces).
+ * - `string`: a single H++ pronunciation (syllables separated by spaces).
  * - `string[]`: multiple pronunciations; the first is primary.
  * - `null` / `undefined`: remove the entry.
  */
@@ -32,7 +32,7 @@ export type CustomEntries =
   | Readonly<Record<string, CustomEntryValue>>
   | ReadonlyMap<string, CustomEntryValue>;
 
-/** Character table source: HPS-Ext readings keyed by character. */
+/** Character table source: H++ readings keyed by character. */
 export type CharTable =
   | Readonly<Record<string, string | readonly string[]>>
   | ReadonlyMap<string, string | readonly string[]>;
@@ -81,7 +81,7 @@ export declare const HUIYANG_TONE_VALUES: Readonly<
 export declare const VERSION: "0.1.0";
 
 /**
- * Convert a single Standard Huiyang HPS-Ext syllable to IPA.
+ * Convert a single Standard Huiyang H++ syllable to IPA.
  *
  * @param syllable A syllable such as `"tien1"`, `"ngid7"`, or `"m1"`.
  * @param toneStyle `"class"` (default) keeps tone numbers, `"value"` emits
@@ -121,12 +121,12 @@ export declare class ToHakka {
   getHakkaList(text: string): HakkaPair[];
 
   /**
-   * Annotate text inline with HPS-Ext readings:
+   * Annotate text inline with H++ readings:
    * `今(gim1)日(ngid7)`.
    */
   getHakkaText(text: string): string;
 
-  /** Return space-separated HPS-Ext syllables for recognized characters. */
+  /** Return space-separated H++ syllables for recognized characters. */
   getHakka(text: string): string;
 
   /** Convert text into per-character IPA pairs. */
@@ -145,10 +145,10 @@ export declare function getHakkaCandidates(text: string): HakkaCandidatePair[];
 /** Convert text into per-character primary pronunciation pairs. */
 export declare function getHakkaList(text: string): HakkaPair[];
 
-/** Annotate text inline with HPS-Ext readings. */
+/** Annotate text inline with H++ readings. */
 export declare function getHakkaText(text: string): string;
 
-/** Return space-separated HPS-Ext syllables for recognized characters. */
+/** Return space-separated H++ syllables for recognized characters. */
 export declare function getHakka(text: string): string;
 
 /** Convert text into per-character IPA pairs. */

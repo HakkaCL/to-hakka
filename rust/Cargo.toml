@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.70"
 license = "MIT"
-description = "Standardized Chinese-to-Hakka romanization (Standard Huiyang Hakka, HPS-Ext & IPA) with word-level disambiguation."
+description = "Standardized Chinese-to-Hakka romanization (Standard Huiyang Hakka, H++ & IPA) with word-level disambiguation."
 repository = "https://github.com/HakkaCL/to-hakka"
 readme = "README.md"
 

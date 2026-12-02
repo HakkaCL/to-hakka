@@ -2,7 +2,7 @@
  * Public entry point for `to-hakka`.
  *
  * Standard Huiyang Hakka conversion between Chinese text,
- * HPS-Ext romanization, and IPA.
+ * H++ romanization, and IPA.
  */
 
 import {
