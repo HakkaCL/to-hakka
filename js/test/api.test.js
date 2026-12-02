@@ -79,7 +79,6 @@ test("TypeScript declarations cover the public API", () => {
     "HUIYANG_TONE_VALUES",
     "VERSION",
     "hppToIpa",
-    "hpsToIpa",
     "class ToHakka",
     "getHakkaList",
     "getHakkaText",
@@ -103,5 +102,4 @@ test("package self-reference resolves through the exports map", async () => {
   assert.equal(module.getHakka("𠊎"), "ngai2");
   assert.equal(module.default.getHakka("𠊎"), "ngai2");
   assert.equal(typeof module.hppToIpa, "function");
-  assert.equal(module.hpsToIpa, module.hppToIpa);
 });

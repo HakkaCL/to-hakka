@@ -13,7 +13,7 @@ from to_hakka.converter import (
     get_ipa_list,
     get_ipa_text,
 )
-from to_hakka.ipa import HUIYANG_TONE_VALUES, hpp_to_ipa, hps_to_ipa
+from to_hakka.ipa import HUIYANG_TONE_VALUES, hpp_to_ipa
 
 __version__ = "0.1.1"
 
@@ -30,5 +30,4 @@ __all__ = [
     "get_ipa_list",
     "get_ipa_text",
     "hpp_to_ipa",
-    "hps_to_ipa",
 ]

@@ -180,8 +180,3 @@ pub fn hpp_to_ipa(syllable: &str, tone_style: ToneStyle) -> String {
     out.push_str(&rendered);
     out
 }
-
-/// Backward-compatible alias for [`hpp_to_ipa`].
-pub fn hps_to_ipa(syllable: &str, tone_style: ToneStyle) -> String {
-    hpp_to_ipa(syllable, tone_style)
-}

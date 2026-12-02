@@ -8,7 +8,6 @@
 import {
   HUIYANG_TONE_VALUES,
   hppToIpa,
-  hpsToIpa,
 } from "./ipa.js";
 import {
   ToHakka,
@@ -38,7 +37,6 @@ const ToHakkaAPI = Object.freeze({
   HUIYANG_TONE_VALUES,
   ToHakka,
   hppToIpa,
-  hpsToIpa,
   getHakkaList,
   getHakkaText,
   getHakka,
@@ -61,7 +59,6 @@ export {
   getIpaList,
   getIpaText,
   hppToIpa,
-  hpsToIpa,
 };
 
 export default ToHakkaAPI;

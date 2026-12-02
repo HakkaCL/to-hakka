@@ -161,6 +161,3 @@ export function hppToIpa(syllable, toneStyle = "class") {
   }
   return segment + translate(toneValue, CHAO);
 }
-
-/** Backward-compatible alias for {@link hppToIpa}. */
-export const hpsToIpa = hppToIpa;

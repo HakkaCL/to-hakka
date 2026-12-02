@@ -404,7 +404,6 @@ fn ipa_syllable_and_tone_helpers() {
     assert_eq!(hpp_to_ipa("  ngid7  ", ToneStyle::Value), "ŋit¹");
     assert_eq!(hpp_to_ipa("", ToneStyle::Chao), "");
     assert_eq!(hpp_to_ipa("1", ToneStyle::Class), "1");
-    assert_eq!(to_hakka::hps_to_ipa("tien1", ToneStyle::Class), "tʰien1");
 
     assert_eq!(huiyang_tone_value("1"), Some("44"));
     assert_eq!(huiyang_tone_value("2"), Some("11"));

@@ -99,8 +99,3 @@ def hpp_to_ipa(syllable: str, *, tone_style: str = "class") -> str:
     if tone_style == "value":
         return seg + tv.translate(_SUPERSCRIPT)
     return seg + tv.translate(_CHAO)
-
-
-def hps_to_ipa(syllable: str, *, tone_style: str = "class") -> str:
-    """Backward-compatible alias for `hpp_to_ipa`."""
-    return hpp_to_ipa(syllable, tone_style=tone_style)

@@ -93,8 +93,6 @@ export declare function hppToIpa(
   toneStyle?: ToneStyle,
 ): string;
 
-/** Backward-compatible alias of {@link hppToIpa}. */
-export declare const hpsToIpa: typeof hppToIpa;
 
 /**
  * Standard Huiyang Hakka text-to-romanization converter.
@@ -178,7 +176,6 @@ export interface ToHakkaAPI {
   readonly HUIYANG_TONE_VALUES: typeof HUIYANG_TONE_VALUES;
   readonly ToHakka: typeof ToHakka;
   readonly hppToIpa: typeof hppToIpa;
-  readonly hpsToIpa: typeof hpsToIpa;
   readonly getHakkaList: typeof getHakkaList;
   readonly getHakkaText: typeof getHakkaText;
   readonly getHakka: typeof getHakka;

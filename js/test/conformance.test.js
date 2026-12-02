@@ -172,8 +172,8 @@ test("all G2P vectors match every conformance field", async (t) => {
         "chao",
       ).entries()) {
         assert.equal(ch, vector.hakka_list[pairIndex][0]);
-        const hps = vector.hakka_list[pairIndex][1];
-        assert.equal(pron, hps === null ? null : hppToIpa(hps, "chao"));
+        const hpp = vector.hakka_list[pairIndex][1];
+        assert.equal(pron, hpp === null ? null : hppToIpa(hpp, "chao"));
       }
     });
   }
