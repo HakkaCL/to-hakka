@@ -4,7 +4,7 @@ Standardized Chinese-to-Hakka romanization for **Standard Huiyang Hakka**, writt
 
 The crate converts traditional or simplified Han text to:
 
-- **Hakka Pinyin System Extended (H++)** — 擴展客拼 (`ngai2 he5 hag7 ga1 ngin2`)
+- **Hakka Pinyin Plus (H++)** — 擴展客拼 (`ngai2 he5 hag7 ga1 ngin2`)
 - **IPA** — class digits, five-level tone values, or Chao tone letters
 
 It performs word-level forward maximum matching over an embedded lexicon to disambiguate polyphonic characters, and supports per-character candidate inspection and custom overrides.

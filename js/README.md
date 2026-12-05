@@ -1,7 +1,7 @@
 # to-hakka
 
 Chinese text to **Standard Huiyang Hakka** romanization in
-Hakka Pinyin System Extended (H++), with IPA output. Pure ESM, zero runtime dependencies, Unicode
+Hakka Pinyin Plus (H++), with IPA output. Pure ESM, zero runtime dependencies, Unicode
 code-point safe.
 
 ## Installation
