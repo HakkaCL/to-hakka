@@ -100,9 +100,12 @@ to-hakka "天人" --format ipa-value
 ## 詞庫與測試向量重建
 
 ```bash
-python3 scripts/build_huiyang_lexicon.py
+python3 scripts/build_huiyang_lexicon.py                  # 全量重建運行時精簡表與標準表
+python3 scripts/build_huiyang_lexicon.py --standard-only  # 僅匯出 data/standard/ 10 欄／7 欄標準 TSV
 python3 scripts/export_spec_vectors.py
 ```
+
+> `data/huiyang_{chars,words}.tsv` 維持精簡兩欄格式供 Python／JS／Rust 零膨脹內嵌；`data/standard/惠陽標準_{chars,words}.tsv` 為帶表頭、與 `Hakka-Char-Tables`／`Hakka-Word-Tables` 同構的 10 欄／7 欄標準表（含 `字形`、`UCODE`、`聲母／韻母／聲調`、`音標`、`字數`、`類型`、`來源`、`註釋`），供 `rime-hakka` 等下游編譯器統一讀取。
 
 ---
 
