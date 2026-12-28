@@ -7,7 +7,9 @@
 
 import {
   HUIYANG_TONE_VALUES,
+  applyNlFuzzy,
   hppToIpa,
+  stripTone,
 } from "./ipa.js";
 import {
   ToHakka,
@@ -16,30 +18,28 @@ import {
   getHakkaCandidates,
   getHakkaList,
   getHakkaText,
+  getHakkaTokens,
   getIpa,
   getIpaList,
   getIpaText,
+  getRubyHtml,
 } from "./converter.js";
 
 /** Package version, kept in sync with `package.json`. */
-export const VERSION = "0.1.1";
+export const VERSION = "0.2.0";
 
-/**
- * The default export mirrors the named API so that both of these work:
- *
- * ```js
- * import ToHakkaAPI from "to-hakka";
- * import { getHakka } from "to-hakka";
- * ```
- */
 const ToHakkaAPI = Object.freeze({
   VERSION,
   HUIYANG_TONE_VALUES,
   ToHakka,
   hppToIpa,
+  stripTone,
+  applyNlFuzzy,
+  getHakkaTokens,
   getHakkaList,
   getHakkaText,
   getHakka,
+  getRubyHtml,
   getHakkaCandidates,
   getIpaList,
   getIpaText,
@@ -50,15 +50,19 @@ const ToHakkaAPI = Object.freeze({
 export {
   HUIYANG_TONE_VALUES,
   ToHakka,
+  applyNlFuzzy,
   customize,
   getHakka,
   getHakkaCandidates,
   getHakkaList,
   getHakkaText,
+  getHakkaTokens,
   getIpa,
   getIpaList,
   getIpaText,
+  getRubyHtml,
   hppToIpa,
+  stripTone,
 };
 
 export default ToHakkaAPI;

@@ -1,9 +1,7 @@
 /**
- * Self-contained H++ -> IPA formatter for Standard Huiyang Hakka.
+ * Self-contained H++ -> IPA formatter and syllable helpers for Standard Huiyang Hakka.
  *
- * This is a direct port of `python/src/to_hakka/ipa.py`.  It intentionally
- * keeps the same onset/coda ordering and the same tone handling so that every
- * syllable produced by the converter formats identically in both languages.
+ * Mirrors `python/src/to_hakka/ipa.py` identically.
  */
 
 /** Huiyang tone-class to tone-value mapping. */
@@ -38,6 +36,7 @@ const CHAO = Object.freeze({
 });
 
 const ONSETS = Object.freeze([
+  ["'", "ʔ"],
   ["ng", "ŋ"],
   ["b", "p"],
   ["p", "pʰ"],
@@ -63,14 +62,24 @@ const CODAS = Object.freeze([
   ["b", "p"],
   ["d", "t"],
   ["g", "k"],
-  ["h", "ʔ"],
 ]);
 
-const TONE_STYLES = new Set(["class", "value", "chao"]);
+const PALATALIZED_ONSETS = Object.freeze({
+  g: "c",
+  k: "cʰ",
+  h: "ç",
+  ng: "ɲ",
+});
 
-// Python's str.isdigit() also accepts several non-ASCII digit characters.
-// H++ uses ASCII 1-8, but matching the reference here keeps edge cases equal.
-const PYTHON_DIGIT = /^[\p{Nd}\u00b2\u00b3\u00b9\u2070-\u2079\u2080-\u2089]$/u;
+const SYLLABIC_MAP = Object.freeze({
+  m: "m̩",
+  n: "n̩",
+  ng: "ŋ̍",
+});
+
+const TONE_STYLES = new Set(["class", "value", "chao"]);
+const TONE_SUFFIX_RE = /([0-9]+(?:\*[0-9]*)?)$/;
+const DIRECT_CHAO_VALUE_RE = /^[1-5]{2,}$/;
 
 function translate(text, table) {
   let out = "";
@@ -80,83 +89,175 @@ function translate(text, table) {
   return out;
 }
 
+function splitHppTone(syllable) {
+  const match = TONE_SUFFIX_RE.exec(syllable);
+  if (match === null) {
+    return [syllable, ""];
+  }
+  return [syllable.slice(0, match.index), match[1]];
+}
+
+function resolveToneValue(tone) {
+  const star = tone.indexOf("*");
+  if (star !== -1) {
+    const baseTone = tone.slice(0, star);
+    const targetTone = tone.slice(star + 1);
+    return resolveToneValue(targetTone || baseTone);
+  }
+  if (Object.hasOwn(HUIYANG_TONE_VALUES, tone)) {
+    return HUIYANG_TONE_VALUES[tone];
+  }
+  if (DIRECT_CHAO_VALUE_RE.test(tone)) {
+    return tone;
+  }
+  return null;
+}
+
+/**
+ * Remove trailing H++ tone/sandhi digits from a syllable.
+ *
+ * @param {string} syllable
+ * @returns {string}
+ */
+export function stripTone(syllable) {
+  const text = String(syllable).trim();
+  if (text === "") {
+    return "";
+  }
+  const [base] = splitHppTone(text);
+  return base === "" ? text : base;
+}
+
+/**
+ * Fold leading `n-` (excluding `ng-` and syllabic `n`) to `l-`.
+ *
+ * @param {string} syllable
+ * @returns {string}
+ */
+export function applyNlFuzzy(syllable) {
+  const text = String(syllable).trim();
+  if (text === "") {
+    return "";
+  }
+  const [base, tone] = splitHppTone(text);
+  if (base.startsWith("n") && !base.startsWith("ng") && base !== "n") {
+    return `l${base.slice(1)}${tone}`;
+  }
+  return text;
+}
+
 /**
  * Convert a single Standard Huiyang H++ syllable to IPA.
  *
- * @param {string} syllable A syllable such as `"tien1"`, `"ngid7"` or `"m1"`.
- * @param {"class" | "value" | "chao"} [toneStyle="class"] Tone rendering style:
- *   `"class"` keeps the tone number (`tʰien1`), `"value"` uses superscript
- *   tone values (`tʰien⁴⁴`), and `"chao"` uses Chao letters (`tʰien˦˦`).
+ * @param {string} syllable A syllable such as `"tien1"`, `"ngid7"`, or `"tien1*2"`.
+ * @param {"class" | "value" | "chao" | { toneStyle?: "class" | "value" | "chao", narrow?: boolean }} [toneStyle="class"]
+ *   Tone rendering style (or an options object).
+ * @param {{ narrow?: boolean }} [options={}] Optional formatting flags.
  * @returns {string} The IPA representation, or `""` for blank input.
  * @throws {RangeError} If `toneStyle` is not one of the three supported styles.
  */
-export function hppToIpa(syllable, toneStyle = "class") {
-  if (!TONE_STYLES.has(toneStyle)) {
+export function hppToIpa(syllable, toneStyle = "class", options = {}) {
+  let style = toneStyle;
+  let narrow = Boolean(options?.narrow);
+  if (toneStyle !== null && typeof toneStyle === "object") {
+    style = toneStyle.toneStyle ?? "class";
+    narrow = Boolean(toneStyle.narrow);
+  }
+  if (!TONE_STYLES.has(style)) {
     throw new RangeError(
-      `Unsupported toneStyle ${JSON.stringify(toneStyle)}; expected 'class', 'value', or 'chao'`,
+      `Unsupported toneStyle ${JSON.stringify(style)}; expected 'class', 'value', or 'chao'`,
     );
   }
 
-  const characters = Array.from(String(syllable).trim());
-  if (characters.length === 0) {
+  const text = String(syllable).trim();
+  if (text === "") {
     return "";
   }
 
-  let tone = "";
-  let base;
-  const last = characters[characters.length - 1];
-  if (PYTHON_DIGIT.test(last)) {
-    tone = last;
-    base = characters.slice(0, -1).join("");
-  } else {
-    base = characters.join("");
+  const [base, tone] = splitHppTone(text);
+  if (base === "") {
+    return text;
   }
 
   let segment;
-  if (base === "m") {
-    segment = "m̩";
-  } else if (base === "n") {
-    segment = "n̩";
-  } else if (base === "ng") {
-    segment = "ŋ̍";
+  if (Object.hasOwn(SYLLABIC_MAP, base)) {
+    segment = SYLLABIC_MAP[base];
+  } else if (base.endsWith("h") && Object.hasOwn(SYLLABIC_MAP, base.slice(0, -1))) {
+    segment = `${SYLLABIC_MAP[base.slice(0, -1)]}ʔ`;
   } else {
-    let onset = "";
+    let hppOnset = "";
+    let ipaOnset = "";
     let rest = base;
-    for (const [hppOnset, ipaOnset] of ONSETS) {
-      if (rest.startsWith(hppOnset)) {
-        onset = ipaOnset;
-        rest = rest.slice(hppOnset.length);
+    for (const [candOnset, candIpa] of ONSETS) {
+      if (
+        rest.startsWith(candOnset) &&
+        rest.length > candOnset.length &&
+        rest.slice(candOnset.length) !== "h"
+      ) {
+        hppOnset = candOnset;
+        ipaOnset = candIpa;
+        rest = rest.slice(candOnset.length);
         break;
       }
     }
 
-    let coda = "";
-    for (const [hppCoda, ipaCoda] of CODAS) {
-      if (rest.endsWith(hppCoda) && Array.from(rest).length > hppCoda.length) {
-        coda = ipaCoda;
-        rest = rest.slice(0, -hppCoda.length);
-        break;
+    let hppCoda = "";
+    let ipaCoda = "";
+    if (rest.length > 1 && rest.endsWith("h")) {
+      hppCoda = "h";
+      ipaCoda = "ʔ";
+      rest = rest.slice(0, -1);
+    }
+
+    let nasalized = false;
+    if (rest.length > 2 && rest.endsWith("nn")) {
+      nasalized = true;
+      rest = rest.slice(0, -2);
+    }
+
+    if (hppCoda === "") {
+      for (const [candCoda, candIpa] of CODAS) {
+        if (rest.endsWith(candCoda) && rest.length > candCoda.length) {
+          hppCoda = candCoda;
+          ipaCoda = candIpa;
+          rest = rest.slice(0, -candCoda.length);
+          break;
+        }
       }
     }
 
-    const nucleus = rest.replaceAll("ii", "ɿ");
-    segment = onset + nucleus + coda;
+    if (narrow) {
+      if (
+        Object.hasOwn(PALATALIZED_ONSETS, hppOnset) &&
+        rest.startsWith("i") &&
+        !rest.startsWith("ii")
+      ) {
+        ipaOnset = PALATALIZED_ONSETS[hppOnset];
+      }
+      if (hppCoda === "b" || hppCoda === "d" || hppCoda === "g") {
+        ipaCoda += "\u031a";
+      }
+    }
+
+    let nucleus = rest.replaceAll("ii", "ɿ");
+    if (nasalized) {
+      nucleus += "\u0303";
+    }
+    segment = ipaOnset + nucleus + ipaCoda;
   }
 
   if (tone === "") {
     return segment;
   }
-  if (toneStyle === "class") {
+  if (style === "class") {
     return segment + tone;
   }
 
-  const toneValue = Object.hasOwn(HUIYANG_TONE_VALUES, tone)
-    ? HUIYANG_TONE_VALUES[tone]
-    : "";
-  if (toneValue === "") {
+  const toneValue = resolveToneValue(tone);
+  if (toneValue === null) {
     return segment + tone;
   }
-  if (toneStyle === "value") {
+  if (style === "value") {
     return segment + translate(toneValue, SUPERSCRIPT);
   }
   return segment + translate(toneValue, CHAO);

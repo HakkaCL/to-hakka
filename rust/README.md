@@ -7,7 +7,7 @@ The crate converts traditional or simplified Han text to:
 - **Hakka Pinyin Plus (H++)** — 擴展客拼 (`ngai2 he5 hag7 ga1 ngin2`)
 - **IPA** — class digits, five-level tone values, or Chao tone letters
 
-It performs word-level forward maximum matching over an embedded lexicon to disambiguate polyphonic characters, and supports per-character candidate inspection and custom overrides.
+It performs weighted Viterbi dynamic programming over an embedded lexicon to disambiguate polyphonic characters, and supports per-character candidate inspection and custom overrides.
 
 ## Installation
 
@@ -19,7 +19,7 @@ Or add it directly to `Cargo.toml`:
 
 ```toml
 [dependencies]
-to-hakka = "0.1"
+to-hakka = "0.2"
 ```
 
 ## Usage
@@ -48,7 +48,7 @@ fn main() {
 
 ## Word-level disambiguation
 
-Forward maximum matching resolves readings that depend on the surrounding word:
+Weighted Viterbi segmentation resolves readings that depend on the surrounding word:
 
 ```rust
 use to_hakka::get_hakka;
@@ -90,6 +90,11 @@ assert_eq!(get_hakka("唔"), "m1");
 | `get_hakka_text(text)` | Inline `字(pron)` annotation |
 | `get_hakka_list(text)` | `Vec<(char, Option<String>)>` |
 | `get_hakka_candidates(text)` | `Vec<(char, Vec<String>)>` of all readings |
+| `get_hakka_tokens(text)` | `Vec<HakkaToken>` with `TokenSource` provenance |
+| `get_ruby_html(text)` | Escaped HTML `<ruby>` annotations |
+| `with_nl_fuzzy(bool)` / `with_narrow_ipa(bool)` | Immutable converter toggles |
+| `hpp_to_ipa_narrow(syllable, style, narrow)` | Broad or narrow IPA formatting |
+| `strip_tone(syllable)` / `apply_nl_fuzzy(syllable)` | Tone stripping and one-way `n- -> l-` folding |
 | `get_ipa(text, style)` | Space-separated IPA syllables |
 | `get_ipa_text(text, style)` | Inline `字[ipa]` annotation |
 | `get_ipa_list(text, style)` | `Vec<(char, Option<String>)>` |

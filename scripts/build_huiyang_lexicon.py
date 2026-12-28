@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import re
 import shutil
 import sys
@@ -93,6 +94,32 @@ NL_MCPDICT_VARIETIES: tuple[str, ...] = (
     "1900梅惠",
     "1926綜合",
 )
+
+# Normalize OpenCC s2t Kangxi/variant targets to modern HKILANG Traditional orthography.
+OPENCC_TARGET_NORMALIZE: dict[str, str] = {
+    "爲": "為",
+    "衆": "眾",
+    "啓": "啟",
+    "麪": "麵",
+    "綫": "線",
+    "眞": "真",
+    "敎": "教",
+    "僞": "偽",
+    "羣": "群",
+    "峯": "峰",
+}
+
+# Source chars preferred verbatim by HKILANG Traditional words (excluded from simp_trad).
+HKILANG_PREFERRED_SOURCE_CHARS: frozenset[str] = frozenset(
+    {"卧", "台", "吁", "吃", "岩", "岳", "户", "灶", "熏", "痴", "粽", "葱", "虱", "霉", "峰", "群"}
+)
+
+# Standalone simplified chars that intentionally keep their own primary reading while
+# ambiguous compounds resolve via simp_trad / simplified word aliases.
+KEEP_SIMP_PRIMARY_CHARS: frozenset[str] = frozenset({"干"})
+
+DEFAULT_WORD_WEIGHT = 10
+MODERN_DELTA_WEIGHT_FLOOR = 60
 
 
 def normalize_huiyang_syllable(syl: str) -> str:
@@ -414,43 +441,161 @@ def _load_compact_tsv(path: Path) -> dict[str, list[str]]:
     return out
 
 
+def _read_upstream_tsv(path: Path) -> list[list[str]]:
+    rows: list[list[str]] = []
+    if not path.exists():
+        return rows
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#") or "\t" not in line:
+            continue
+        rows.append([part.strip() for part in line.split("\t")])
+    return rows
+
+
+def build_clean_simp_trad_map(
+    runtime_chars: dict[str, list[str]],
+    runtime_words: dict[str, list[str]],
+    fallback_path: Path,
+) -> tuple[dict[str, str], str]:
+    """Build clean OpenCC s2t BMP map normalized to HKILANG Traditional orthography."""
+    try:
+        import opencc  # type: ignore[import-not-found]
+    except ImportError:
+        print("WARNING: opencc not installed; falling back to existing simp_trad.tsv", file=sys.stderr)
+        if fallback_path.exists():
+            out: dict[str, str] = {}
+            for line in fallback_path.read_text(encoding="utf-8").splitlines():
+                if not line or "\t" not in line:
+                    continue
+                s, t = line.split("\t", 1)
+                out[s.strip()] = t.strip()
+            return out, "fallback_tsv"
+        return {}, "empty"
+
+    s2t = opencc.OpenCC("s2t")
+    word_chars: set[str] = {ch for w in runtime_words for ch in w}
+    clean_st: dict[str, str] = {}
+    for cp in range(0x3400, 0xA000):
+        s = chr(cp)
+        if s in HKILANG_PREFERRED_SOURCE_CHARS:
+            continue
+        t = s2t.convert(s)
+        if len(t) != 1:
+            continue
+        t = OPENCC_TARGET_NORMALIZE.get(t, t)
+        if t == s:
+            continue
+        if t in runtime_chars or t in word_chars:
+            clean_st[s] = t
+    return clean_st, "opencc_s2t_clean"
+
+
+def load_corpus_priors(path: Path) -> dict[str, float]:
+    priors: dict[str, float] = {}
+    if not path.exists():
+        return priors
+    with path.open(encoding="utf-8") as f:
+        hdr = f.readline().strip().split("\t")
+        if "balanced_ppm" not in hdr:
+            return priors
+        ppm_idx = hdr.index("balanced_ppm")
+        for line in f:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) <= ppm_idx:
+                continue
+            w = parts[0].strip()
+            if not w:
+                continue
+            try:
+                ppm = float(parts[ppm_idx])
+            except ValueError:
+                continue
+            if ppm > priors.get(w, 0.0):
+                priors[w] = ppm
+    return priors
+
+
+def quantize_word_weight(ppm: float, *, floor: int = DEFAULT_WORD_WEIGHT) -> int:
+    if ppm > 0.0:
+        wt = max(20, min(255, int(round(20.0 * math.log10(ppm * 100.0 + 1.0) + 20.0))))
+        return max(floor, wt)
+    return floor
+
+
+def _load_n_onset_cache(path: Path) -> set[str]:
+    chars: set[str] = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        if len(s) == 1:
+            chars.add(s)
+    return chars
+
+
+def _save_n_onset_cache(path: Path, n_chars: set[str]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write("# Verified Standard Huiyang n-onset characters (Ni/Niang initials preserved vs Lai).\n")
+        f.write("# Generated deterministically from Hakka-Char-Tables, 8 MCPDict varieties, and Guangyun.\n")
+        f.write("# Regenerate with: python3 scripts/build_huiyang_lexicon.py --refresh-nl-cache\n")
+        for ch in sorted(n_chars):
+            f.write(ch + "\n")
+
+
 def build_lexicon(
     char_tables_dir: Path,
     word_tables_dir: Path,
     mcpdict_dir: Path,
     guangyun_csv: Path,
     out_dir: Path,
-) -> dict[str, int]:
+    *,
+    corpus_priors_path: Path | None = None,
+    upstream_dir: Path | None = None,
+    refresh_nl_cache: bool = False,
+    standard_only: bool = False,
+) -> dict[str, int | float | str]:
     hk_char_path = char_tables_dir / "data/hongkong-newterritories/香港新界.tsv"
     hk_word_path = word_tables_dir / "data/hongkong-newterritories/香港新界.tsv"
     ds_char_path = char_tables_dir / "data/huiyang-danshui/惠陽淡水.tsv"
     hy87_char_path = char_tables_dir / "data/huiyang-1987/惠陽1987.tsv"
     hd_char_path = char_tables_dir / "data/huidong-daling/惠東大嶺.tsv"
+    up_dir = upstream_dir or (out_dir / "upstream")
+    nl_cache_path = up_dir / "nl_n_onset_chars.txt"
 
-    # 1. Build simp -> trad bridge first so n/l classification inherits trad forms cleanly
-    simp_trad = build_simp_trad_map(char_tables_dir)
+    # 1. Load or build verified n-onset char set (Clean-Room cache avoids private paths)
+    if nl_cache_path.exists() and not refresh_nl_cache:
+        n_onset_chars = _load_n_onset_cache(nl_cache_path)
+        nl_source = "upstream_cache"
+        raw_chars = load_tsv(hk_char_path)
+        ck_hk = next(iter(raw_chars[0].keys()))
+        raw_words = load_tsv(hk_word_path)
+        wk_hk = next(iter(raw_words[0].keys()))
+    else:
+        l1_simp_trad = build_simp_trad_map(char_tables_dir)
+        raw_chars = load_tsv(hk_char_path)
+        ck_hk = next(iter(raw_chars[0].keys()))
+        raw_words = load_tsv(hk_word_path)
+        wk_hk = next(iter(raw_words[0].keys()))
 
-    # 2. Gather candidate chars across HK + Huiyang tables to classify n/l
-    raw_chars = load_tsv(hk_char_path)
-    ck_hk = next(iter(raw_chars[0].keys()))
-    raw_words = load_tsv(hk_word_path)
-    wk_hk = next(iter(raw_words[0].keys()))
-
-    candidate_chars: set[str] = {r[ck_hk].strip() for r in raw_chars if len(r[ck_hk].strip()) == 1}
-    for r in raw_words:
-        for ch in r[wk_hk].strip():
-            candidate_chars.add(ch)
-    for path in (ds_char_path, hy87_char_path, hd_char_path):
-        rows = load_tsv(path)
-        ck = next(iter(rows[0].keys()))
-        for r in rows:
-            ch = r[ck].strip()
-            if len(ch) == 1:
+        candidate_chars: set[str] = {r[ck_hk].strip() for r in raw_chars if len(r[ck_hk].strip()) == 1}
+        for r in raw_words:
+            for ch in r[wk_hk].strip():
                 candidate_chars.add(ch)
+        for path in (ds_char_path, hy87_char_path, hd_char_path):
+            rows = load_tsv(path)
+            ck = next(iter(rows[0].keys()))
+            for r in rows:
+                ch = r[ck].strip()
+                if len(ch) == 1:
+                    candidate_chars.add(ch)
 
-    n_onset_chars = build_n_onset_char_set(
-        char_tables_dir, mcpdict_dir, guangyun_csv, simp_trad, candidate_chars
-    )
+        n_onset_chars = build_n_onset_char_set(
+            char_tables_dir, mcpdict_dir, guangyun_csv, l1_simp_trad, candidate_chars
+        )
+        if refresh_nl_cache or not nl_cache_path.exists():
+            _save_n_onset_cache(nl_cache_path, n_onset_chars)
+        nl_source = "recomputed"
 
     def norm_char_syl(ch: str, syl: str) -> str:
         s = normalize_huiyang_syllable(syl)
@@ -459,7 +604,7 @@ def build_lexicon(
         return s
 
     # 3. Load & normalize HK words with per-character n/l restoration
-    words_map: dict[str, list[str]] = defaultdict(list)
+    layer1_words_map: dict[str, list[str]] = defaultdict(list)
     word_char_freq: dict[str, Counter[str]] = defaultdict(Counter)
     word_n_tokens_restored = 0
 
@@ -481,8 +626,8 @@ def build_lexicon(
         else:
             pron = " ".join(raw_syls)
 
-        if pron not in words_map[word]:
-            words_map[word].append(pron)
+        if pron not in layer1_words_map[word]:
+            layer1_words_map[word].append(pron)
 
     # 4. Load Huiyang consensus support counts (Danshui, HY1987, Huidong)
     hy_support: dict[str, Counter[str]] = defaultdict(Counter)
@@ -526,10 +671,10 @@ def build_lexicon(
             chars_raw[ch] = [p for p, _ in counter.most_common()]
 
     # 8. Rank polyphonic readings by: override -> word corpus freq -> Huiyang support -> original order
-    chars_ranked: dict[str, list[str]] = {}
+    layer1_chars_ranked: dict[str, list[str]] = {}
     for ch, prons in sorted(chars_raw.items()):
         if len(prons) == 1:
-            chars_ranked[ch] = prons
+            layer1_chars_ranked[ch] = prons
             continue
         override = STANDALONE_PRIMARY_OVERRIDES.get(ch)
         wf = word_char_freq.get(ch, Counter())
@@ -546,44 +691,216 @@ def build_lexicon(
             is_override = 0 if (override and p == override) else 1
             return (is_override, -wf.get(p, 0), -hs.get(p, 0), idx)
 
-        chars_ranked[ch] = [p for _, p in sorted(enumerate(prons), key=sort_key)]
+        layer1_chars_ranked[ch] = [p for _, p in sorted(enumerate(prons), key=sort_key)]
 
-    n_chars_in_lex = sum(
-        1
-        for ps in chars_ranked.values()
-        if any(p.startswith("n") and not p.startswith("ng") and p[:-1] != "n" for p in ps)
+    # 9. Export pure Layer-1 standard TSVs BEFORE applying ANY runtime G2P overlay!
+    std_stats = export_standard_tsvs(
+        chars_ranked=layer1_chars_ranked,
+        words_map=layer1_words_map,
+        char_tables_dir=char_tables_dir,
+        word_tables_dir=word_tables_dir,
+        out_dir=out_dir,
     )
+    if standard_only:
+        return {"nl_source": nl_source, "n_onset_cache_size": len(n_onset_chars), **std_stats}
 
-    # 9. Write canonical TSVs to out_dir/data/
+    # 10. Apply runtime G2P overlays (strictly isolated from data/standard/)
+    runtime_chars: dict[str, list[str]] = {k: list(v) for k, v in layer1_chars_ranked.items()}
+    runtime_words: dict[str, list[str]] = {k: list(v) for k, v in layer1_words_map.items()}
+    variant_chars: set[str] = set()
+    predicted_chars: set[str] = set()
+
+    # 10a. Char supplement (尞, secondary 个:ge5, TshetUinh missing common chars)
+    char_supp_added = 0
+    for row in _read_upstream_tsv(up_dir / "char_supplement.tsv"):
+        if len(row) < 2:
+            continue
+        ch, syl = row[0], row[1]
+        src = row[2] if len(row) >= 3 else ""
+        if len(ch) != 1 or not syl:
+            continue
+        if ch not in runtime_chars:
+            runtime_chars[ch] = [syl]
+            char_supp_added += 1
+            if src == "tshetuinh_common":
+                predicted_chars.add(ch)
+        elif syl not in runtime_chars[ch]:
+            runtime_chars[ch].append(syl)
+            char_supp_added += 1
+
+    # 10b. Traditional-to-Traditional variant borrow (邨<-村, 綫<-線, 麪<-麵, etc.)
+    variant_added = 0
+    for row in _read_upstream_tsv(up_dir / "variant_borrow.tsv"):
+        if len(row) < 2:
+            continue
+        variant, src = row[0], row[1]
+        if len(variant) == 1 and variant not in runtime_chars and src in runtime_chars:
+            runtime_chars[variant] = list(runtime_chars[src])
+            variant_chars.add(variant)
+            variant_added += 1
+
+    # 10c. Build clean OpenCC s2t simp_trad map & eliminate Cat-A simp/trad primary divergences
+    clean_simp_trad, st_source = build_clean_simp_trad_map(
+        runtime_chars, runtime_words, out_dir / "data" / "simp_trad.tsv"
+    )
+    simp_chars_pruned = 0
+    simp_chars_reordered = 0
+    for s, t in sorted(clean_simp_trad.items()):
+        if s in KEEP_SIMP_PRIMARY_CHARS or s in variant_chars or t not in runtime_chars:
+            continue
+        trad_prons = runtime_chars[t]
+        old_simp_prons = runtime_chars.get(s, [])
+        merged = list(trad_prons) + [p for p in old_simp_prons if p not in trad_prons]
+        if merged == trad_prons:
+            if s in runtime_chars:
+                runtime_chars.pop(s, None)
+                simp_chars_pruned += 1
+        else:
+            if runtime_chars.get(s) != merged:
+                runtime_chars[s] = merged
+                simp_chars_reordered += 1
+
+    def lookup_runtime_char(ch: str) -> list[str]:
+        if ch in runtime_chars:
+            return runtime_chars[ch]
+        t = clean_simp_trad.get(ch)
+        if t and t in runtime_chars:
+            return runtime_chars[t]
+        return []
+
+    # 10d. Curated runtime word fixes (never mutates data/standard/)
+    runtime_fixes_applied = 0
+    for row in _read_upstream_tsv(up_dir / "runtime_word_fixes.tsv"):
+        if len(row) < 2:
+            continue
+        w, pron = row[0], row[1]
+        if not w or not pron:
+            continue
+        runtime_words[w] = [pron]
+        runtime_fixes_applied += 1
+
+    # 10e. Curated modern_delta.tsv (strictly non-overwriting & attested-reading validated)
+    modern_delta_words: set[str] = set()
+    for row in _read_upstream_tsv(up_dir / "modern_delta.tsv"):
+        if len(row) < 2:
+            continue
+        w, pron = row[0], row[1]
+        if not w or not pron or w in runtime_words:
+            continue
+        syls = pron.split()
+        if len(syls) != len(w):
+            raise ValueError(f"modern_delta length mismatch: {w!r} -> {pron!r}")
+        for ch, syl in zip(w, syls, strict=True):
+            cands = lookup_runtime_char(ch)
+            if syl not in cands:
+                raise ValueError(
+                    f"modern_delta unattested reading in {w!r}: {ch}:{syl} not in {cands}"
+                )
+        runtime_words[w] = [pron]
+        modern_delta_words.add(w)
+
+    # 10f. Quantized 1-byte Viterbi weights from corpus_priors.tsv
+    cp_path = corpus_priors_path or (out_dir.parent / "rime-hakka/data/corpus_priors.tsv")
+    corpus_priors = load_corpus_priors(cp_path)
+    word_weights: dict[str, int] = {}
+    for w in runtime_words:
+        floor = MODERN_DELTA_WEIGHT_FLOOR if w in modern_delta_words else DEFAULT_WORD_WEIGHT
+        word_weights[w] = quantize_word_weight(corpus_priors.get(w, 0.0), floor=floor)
+
+    # 10g. Auto-generate compact Simplified word aliases for OpenCC t2s collisions
+    simp_aliases_added = 0
+    simp_alias_collisions = 0
+    try:
+        import opencc  # type: ignore[import-not-found]
+    except ImportError:
+        opencc = None
+    if opencc is not None:
+        t2s = opencc.OpenCC("t2s")
+        alias_cands: dict[str, list[tuple[int, str, list[str]]]] = defaultdict(list)
+        for w, prons in runtime_words.items():
+            sw = t2s.convert(w)
+            if sw == w or sw in runtime_words:
+                continue
+            mapped = "".join(clean_simp_trad.get(c, c) for c in sw)
+            if mapped in runtime_words:
+                continue
+            alias_cands[sw].append((word_weights[w], w, prons))
+        for sw in sorted(alias_cands):
+            cands = alias_cands[sw]
+            if len(cands) > 1:
+                simp_alias_collisions += 1
+            cands.sort(key=lambda item: (-item[0], item[1]))
+            best_wt, _best_w, best_prons = cands[0]
+            runtime_words[sw] = list(best_prons)
+            word_weights[sw] = best_wt
+            simp_aliases_added += 1
+
+    # 11. Serialize compact runtime tables
     data_dir = out_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
 
     chars_tsv = data_dir / "huiyang_chars.tsv"
     with chars_tsv.open("w", encoding="utf-8", newline="\n") as f:
-        for ch, prons in chars_ranked.items():
-            f.write(f"{ch}\t{'|'.join(prons)}\n")
+        for ch, prons in sorted(runtime_chars.items()):
+            tag = ""
+            if ch in variant_chars:
+                tag = "\tv"
+            elif ch in predicted_chars:
+                tag = "\tp"
+            f.write(f"{ch}\t{'|'.join(prons)}{tag}\n")
 
     words_tsv = data_dir / "huiyang_words.tsv"
+    words_omitted_prons = 0
+    js_words_compact: dict[str, int | str] = {}
     with words_tsv.open("w", encoding="utf-8", newline="\n") as f:
-        for word, prons in sorted(words_map.items()):
-            f.write(f"{word}\t{'|'.join(prons)}\n")
+        for word, prons in sorted(runtime_words.items()):
+            wt = word_weights[word]
+            can_omit = False
+            if len(prons) == 1:
+                syls = prons[0].split()
+                if len(syls) == len(word):
+                    char_primaries = []
+                    all_ok = True
+                    for ch in word:
+                        cp = lookup_runtime_char(ch)
+                        if not cp:
+                            all_ok = False
+                            break
+                        char_primaries.append(cp[0])
+                    if all_ok and char_primaries == syls:
+                        can_omit = True
+            if can_omit:
+                f.write(f"{word}\t\t{wt}\n")
+                js_words_compact[word] = wt
+                words_omitted_prons += 1
+            else:
+                joined = "|".join(prons)
+                f.write(f"{word}\t{joined}\t{wt}\n")
+                js_words_compact[word] = f"{wt}|{joined}"
 
     simp_tsv = data_dir / "simp_trad.tsv"
     with simp_tsv.open("w", encoding="utf-8", newline="\n") as f:
-        for s, t in sorted(simp_trad.items()):
+        for s, t in sorted(clean_simp_trad.items()):
             f.write(f"{s}\t{t}\n")
 
-    # 10. Sync compact data copies to python/, js/, and rust/
+    # 12. Sync compact TSVs to python/ and rust/ ONLY; clean redundant TSVs from js/data/
     py_data = out_dir / "python/src/to_hakka/data"
-    js_data = out_dir / "js/data"
     rs_data = out_dir / "rust/data"
-    for d in (py_data, js_data, rs_data):
+    for d in (py_data, rs_data):
         d.mkdir(parents=True, exist_ok=True)
         shutil.copy2(chars_tsv, d / "huiyang_chars.tsv")
         shutil.copy2(words_tsv, d / "huiyang_words.tsv")
         shutil.copy2(simp_tsv, d / "simp_trad.tsv")
 
+    js_data = out_dir / "js/data"
+    js_data.mkdir(parents=True, exist_ok=True)
+    for stale in ("huiyang_chars.tsv", "huiyang_words.tsv", "simp_trad.tsv"):
+        stale_path = js_data / stale
+        if stale_path.exists():
+            stale_path.unlink()
+
     js_bundle = {
+        "version": 2,
         "dialect": "huiyang",
         "scheme": "hpp",
         "tones": {
@@ -594,34 +911,48 @@ def build_lexicon(
             "7": "1",
             "8": "5",
         },
-        "chars": chars_ranked,
-        "words": {w: ps[0] for w, ps in words_map.items()},
-        "wordVariants": {w: ps for w, ps in words_map.items() if len(ps) > 1},
-        "simpTrad": simp_trad,
+        "chars": {ch: "|".join(ps) for ch, ps in sorted(runtime_chars.items())},
+        "variantChars": "".join(sorted(variant_chars)),
+        "predictedChars": "".join(sorted(predicted_chars)),
+        "words": js_words_compact,
+        "simpTrad": dict(sorted(clean_simp_trad.items())),
     }
     (js_data / "huiyang.json").write_text(
         json.dumps(js_bundle, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
 
-    std_stats = export_standard_tsvs(
-        chars_ranked=chars_ranked,
-        words_map=words_map,
-        char_tables_dir=char_tables_dir,
-        word_tables_dir=word_tables_dir,
-        out_dir=out_dir,
+    n_chars_in_lex = sum(
+        1
+        for ps in runtime_chars.values()
+        if any(p.startswith("n") and not p.startswith("ng") and p[:-1] != "n" for p in ps)
     )
 
     return {
-        "unique_chars": len(chars_ranked),
+        "unique_chars": len(runtime_chars),
         "n_onset_chars": n_chars_in_lex,
+        "nl_source": nl_source,
+        "n_onset_cache_size": len(n_onset_chars),
         "word_n_tokens_restored": word_n_tokens_restored,
         "supplemented_huiyang_chars": supplemented,
-        "unique_words": len(words_map),
-        "total_word_entries": sum(len(v) for v in words_map.values()),
-        "simp_trad_pairs": len(simp_trad),
+        "char_supplement_added": char_supp_added,
+        "variant_borrow_added": variant_added,
+        "variant_chars_tagged": len(variant_chars),
+        "predicted_chars_tagged": len(predicted_chars),
+        "simp_trad_source": st_source,
+        "simp_trad_pairs": len(clean_simp_trad),
+        "simp_chars_pruned": simp_chars_pruned,
+        "simp_chars_reordered": simp_chars_reordered,
+        "runtime_word_fixes": runtime_fixes_applied,
+        "modern_delta_added": len(modern_delta_words),
+        "simp_aliases_added": simp_aliases_added,
+        "simp_alias_collisions": simp_alias_collisions,
+        "unique_words": len(runtime_words),
+        "total_word_entries": sum(len(v) for v in runtime_words.values()),
+        "words_omitted_prons": words_omitted_prons,
         "chars_tsv_kb": round(chars_tsv.stat().st_size / 1024, 1),
         "words_tsv_kb": round(words_tsv.stat().st_size / 1024, 1),
+        "simp_trad_tsv_kb": round(simp_tsv.stat().st_size / 1024, 1),
         "js_json_kb": round((js_data / "huiyang.json").stat().st_size / 1024, 1),
         **std_stats,
     }
@@ -638,28 +969,36 @@ def main() -> None:
         type=Path,
         default=root.parent / "Hakka-Char-Tables-Work/external/nk2028/廣韻.csv",
     )
+    parser.add_argument(
+        "--corpus-priors",
+        type=Path,
+        default=root.parent / "rime-hakka/data/corpus_priors.tsv",
+    )
+    parser.add_argument("--upstream-dir", type=Path, default=root / "upstream")
     parser.add_argument("--out-dir", type=Path, default=root)
+    parser.add_argument(
+        "--refresh-nl-cache",
+        action="store_true",
+        help="Recompute upstream/nl_n_onset_chars.txt from Hakka-Char-Tables + MCPDict + Guangyun.",
+    )
     parser.add_argument(
         "--standard-only",
         action="store_true",
-        help="Regenerate only data/standard/ 10-col/7-col TSVs from existing compact TSVs.",
+        help="Regenerate only data/standard/ 10-col/7-col TSVs directly from Layer-1 tables.",
     )
     args = parser.parse_args()
 
-    if args.standard_only:
-        chars_ranked = _load_compact_tsv(args.out_dir / "data" / "huiyang_chars.tsv")
-        words_map = _load_compact_tsv(args.out_dir / "data" / "huiyang_words.tsv")
-        stats = export_standard_tsvs(
-            chars_ranked=chars_ranked,
-            words_map=words_map,
-            char_tables_dir=args.char_tables,
-            word_tables_dir=args.word_tables,
-            out_dir=args.out_dir,
-        )
-    else:
-        stats = build_lexicon(
-            args.char_tables, args.word_tables, args.mcpdict, args.guangyun, args.out_dir
-        )
+    stats = build_lexicon(
+        args.char_tables,
+        args.word_tables,
+        args.mcpdict,
+        args.guangyun,
+        args.out_dir,
+        corpus_priors_path=args.corpus_priors,
+        upstream_dir=args.upstream_dir,
+        refresh_nl_cache=args.refresh_nl_cache,
+        standard_only=args.standard_only,
+    )
     print(json.dumps(stats, ensure_ascii=False, indent=2))
 
 

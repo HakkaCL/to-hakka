@@ -66,13 +66,17 @@ ToHakkaAPI.getHakka("𠊎係客家人");
 | `getHakkaText(text)` | `string` | Input text annotated inline as `字(hpp)`; unrecognized characters are kept as-is. |
 | `getHakkaList(text)` | `[string, string \| null][]` | Per-character `[char, primary pronunciation]` pairs. |
 | `getHakkaCandidates(text)` | `[string, string[]][]` | Per-character `[char, candidate pronunciations]`; the first candidate is the primary reading. |
-| `getIpa(text, toneStyle?)` | `string` | Space-separated IPA syllables. |
+| `getHakkaTokens(text, options?)` | `HakkaToken[]` | Segmented word/char tokens with provenance source (`word`, `char`, `variant`, `predicted`, `custom`, `oov`). |
+| `getRubyHtml(text, options?)` | `string` | HTML `<ruby>` annotations with escaping (`nlFuzzy`, `toneless`). |
+| `stripTone(syllable)` | `string` | Remove trailing H++ tone/sandhi digits. |
+| `applyNlFuzzy(syllable)` | `string` | Fold leading `n-` (excluding `ng-` and syllabic `n`) to `l-`. |
+| `getIpa(text, toneStyle?)` | `string` | Space-separated IPA syllables (`{ narrow, nlFuzzy }` supported). |
 | `getIpaText(text, toneStyle?)` | `string` | Input text annotated inline as `字[ipa]`. |
 | `getIpaList(text, toneStyle?)` | `[string, string \| null][]` | Per-character `[char, ipa]` pairs. |
 | `customize(entries)` | `ToHakka` | New converter with custom word/character entries. |
 | `hppToIpa(syllable, toneStyle?)` | `string` | Convert one H++ syllable to IPA. |
 | `HUIYANG_TONE_VALUES` | `Readonly<Record<string, string>>` | Tone class to tone value mapping (`1 -> "44"`, etc.). |
-| `VERSION` | `string` | Package version. |
+| `VERSION` | `string` | Package version (`0.2.0`). |
 | `ToHakka` | `class` | Converter class for custom tables and reusable instances. |
 
 All result pairs and candidate arrays follow input code points, so astral
@@ -178,7 +182,7 @@ to-hakka "日頭月光" --json
 | `--format ipa-value` | IPA with superscript tone values. |
 | `--format ipa-chao` | IPA with Chao tone letters. |
 | `--json` | Emit the per-character token list as JSON. |
-| `--version` | Print `to-hakka 0.1.1`. |
+| `--version` | Print `to-hakka 0.2.0`. |
 | `--help` | Print usage information. |
 
 ## TypeScript

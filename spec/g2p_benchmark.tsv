@@ -1,0 +1,61 @@
+#id	category	text	expected_hpp	notes
+hc01	hakka_colloquial	𠊎係客家人，日日食飯。	ngai2 he5 hag7 ga1 ngin2 ngid7 ngid7 sid8 fan5	1SG Ext-B 𠊎 + core
+hc02	hakka_colloquial	你食飽飯未呀？	ni3 sid8 bau3 fan5 vui5 a2	Core Hakka question
+hc03	hakka_colloquial	佢今日冇來上課。	gi2 gim1 ngid7 mau2 loi2 song5 ko5	3SG + 冇
+hc04	hakka_colloquial	日頭出門，記得帶傘。	ngid7 teu2 cud7 mun2 gi5 ded7 dai5 san5	Core noun 日頭
+hc05	hakka_colloquial	月光光，秀才郎。	ngied8 gong1 gong1 siu5 coi2 long2	Classic Hakka rhyme
+hc06	hakka_colloquial	這碗湯唔好食，太鹹喇。	ngia3 von3 tong1 m1 hau3 sid8 tai5 ham2 la2	唔 m1 + demonstrative
+hc07	hakka_colloquial	你聽我講，莫急！	ni3 tang5 ngo1 gong3 mog8 gib7	聽 tang5 + 我 ngo1
+hc08	hakka_colloquial	佢成日發夢，正經好尞。	gi2 sang2 ngid7 bod7 mung5 zin5 gin1 hau3 liau5	發夢 bod7 + 好尞 liau5
+hc09	hakka_colloquial	你做麼个還未轉屋下？	ni3 zo5 mo1 ge5 han2 vui5 zon3 vug7 ka1	做麼个 + 還 han2 + 轉屋下
+hc10	hakka_colloquial	老人家腦袋靈光，南面有藍天。	lau3 ngin2 ga1 nau3 toi5 lin2 gong1 nam2 mien5 iu1 lam2 tien1	n/l distinction
+hc11	hakka_colloquial	豬肉同鹹魚都好食。	zu1 ngiug7 tung2 ham2 ng2 du1 hau3 sid8	遇三 zu1 + 魚 ng2
+hc12	hakka_colloquial	今晡日天光日都好天。	gim1 bu1 ngid7 tien1 gong1 ngid7 du1 hau3 tien1	今晡日 + 天光日
+mw01	modern_wenbai	現代社會發展真快。	hien5 toi5 sa1 fui5 fad7 zien3 zin1 kai5	社會 fui5 + 發展 fad7
+mw02	modern_wenbai	下星期開會討論預算。	ha5 sin1 ki2 hoi1 fui5 tau3 lun5 i5 son5	開會 fui5
+mw03	modern_wenbai	委員會已經通過方案。	vui1 ien2 fui5 i3 gin1 tung1 go5 fong1 on5	委員會 fui5
+mw04	modern_wenbai	會員可以參加今年年會。	fui5 ien2 ko3 i1 cam1 ga1 gim1 ngien2 ngien2 fui5	會員 fui5 + 年會 fui5
+mw05	modern_wenbai	你會唔會來參加音樂會？	ni3 voi5 m1 voi5 loi2 cam1 ga1 im1 ngog8 fui5	會唔會 voi5 vs 音樂會 fui5
+mw06	modern_wenbai	我唔會放棄呢個機會。	ngo1 m1 voi5 fong5 hi5 ne1 go5 gi1 fui5	唔會 voi5 + 機會 fui5
+mw07	modern_wenbai	佢一定不會遲到。	gi2 id7 tin5 bud7 voi5 ci2 dau5	不會 voi5
+mw08	modern_wenbai	運動會明朝開幕。	iun5 tung1 fui5 min2 cau2 hoi1 mog7	運動會 tung1 fui5
+mw09	modern_wenbai	學生會舉辦演唱會。	hog8 sang1 fui5 gi3 pan5 ien1 cong5 fui5	學生會 hog8 fui5 + 演唱會 fui5
+mw10	modern_wenbai	呢件事好嚴重，要重視。	ne1 kien5 su5 hau3 ngiam2 cung5 iau5 cung5 si5	嚴重 cung5 + 重視 cung5
+mw11	modern_wenbai	老師重新調整教學計畫。	lau3 su1 cung2 sin1 tiau2 zin3 gau5 hog8 ge5 fa5	重新 cung2 + 調整 tiau2
+mw12	modern_wenbai	銀行行業競爭好激烈。	ngiun2 hong2 hong2 ngiab8 gin5 zang1 hau3 gid7 lied8	銀行 hong2 + 行業 hong2
+s1n01	simplified_1toN	她有一头乌黑的头发。	ta1 iu1 id7 teu2 vu1 hed7 did7 teu2 fad7	头发 fad7
+s1n02	simplified_1toN	科技发展和科学发现都很重要。	ko1 ki3 fad7 zien3 fo5 ko1 hog8 fad7 hien5 du1 hen3 cung5 iau5	发展 + 发现 + 重要
+s1n03	simplified_1toN	我们每天都要干活。	ngo1 mun2 mui1 tien1 du1 iau5 gon5 fad8	干活 gon5
+s1n04	simplified_1toN	把房间收拾干净。	ba3 fong2 gan1 siu1 sib8 gon1 ciang5	干净 gon1
+s1n05	simplified_1toN	院子里有一只鸡。	ien5 zu3 li1 iu1 id7 zag7 gai1	只鸡 zag7
+s1n06	simplified_1toN	我只有一点时间。	ngo1 zid7 iu1 id7 diam3 si2 gan5	只有 zid7
+s1n07	simplified_1toN	山上有很多松树。	san1 song5 iu1 hen3 do1 cung2 su5	松树 cung2
+s1n08	simplified_1toN	今天心情很轻松。	gim1 tien1 sim1 cin2 hen3 kiang1 sung1	轻松 sung1
+s1n09	simplified_1toN	我系客家人，同你没关系。	ngo1 he5 hag7 ga1 ngin2 tung2 ni3 mi5 gan1 he5	系 he5 + 关系 he5
+s1n10	simplified_1toN	这套操作系统好复杂。	ngia3 tau5 cau1 zog7 hi5 tung3 hau3 fug7 cab8	系统 hi5 + 复杂 fug7
+s1n11	simplified_1toN	身体恢复后重复练习。	sin1 ti3 foi1 fug8 heu5 cung2 fug7 lien5 sib8	恢复 fug8 + 重复 cung2
+s1n12	simplified_1toN	妇女同儿童在宁静的公园。	fu5 ng3 tung2 i2 tung2 cai5 nen2 cin5 did7 gung1 ien2	妇女 + 儿童 + 宁静
+vo01	viterbi_overlap	我當時唔知情。	ngo1 dong1 si2 m1 zi1 cin2	我當 vs 當時
+vo02	viterbi_overlap	一時間搵唔到答案。	id7 si2 gan1 vun3 m1 dau5 dab7 on5	一時間
+vo03	viterbi_overlap	大學生同中學生都去圖書館。	tai5 hog8 sang1 tung2 zung1 hog8 sang1 du1 hi5 tu2 su1 gon3	大學生 + 中學生 hog8
+vo04	viterbi_overlap	小學生在操場跑步。	siau3 hog8 sang1 cai5 cau1 cong2 pau1 pu5	小學生 hog8
+vo05	viterbi_overlap	我會去學校接你。	ngo1 voi5 hi5 hog8 gau3 ziab7 ni3	我會 voi5
+vo06	viterbi_overlap	一定唔會忘記你的恩情。	id7 tin5 m1 voi5 mong5 gi5 ni3 did7 en1 cin2	一定唔會 voi5
+vo07	viterbi_overlap	天氣冷，隻腳總會痛。	tien1 hi5 lang1 zag7 giog7 zung3 voi5 tung5	總會痛 voi5
+vo08	viterbi_overlap	間中都會見面傾偈。	gan5 zung1 du1 voi5 gien5 mien5 kin1 gied7	間中都會 voi5
+vo09	viterbi_overlap	一開始我唔明白。	id7 hoi1 su3 ngo1 m1 min2 pag8	一開始
+vo10	viterbi_overlap	佢係為了大家好。	gi2 he5 vui5 liau3 tai5 ga1 hau3	為了
+vo11	viterbi_overlap	分數夠高就可以分辨。	fun5 su5 geu5 gau1 ciu5 ko3 i1 fun1 pien5	分數 fun5 + 分辨 fun1
+vo12	viterbi_overlap	長短不一，慢慢成長。	cong2 don3 bud7 id7 man5 man5 sin2 zong3	長短 cong2 + 成長 zong3
+hv01	hk_variants	呢條屋邨真係好清潔。	ne1 tiau2 vug7 cun1 zin1 he5 hau3 cin1 gied7	屋邨 cun1
+hv02	hk_variants	警方搵到重要綫索。	gin3 fong1 vun3 dau5 cung5 iau5 sien5 sog7	綫索 sien5
+hv03	hk_variants	朝頭早買了兩個麪包。	zau1 teu2 zau3 mai1 liau3 liong3 go5 mien5 bau1	麪包 mien5
+hv04	hk_variants	呢本書好有價値。	ne1 bun3 su1 hau3 iu1 ga5 cid8	價値 cid8
+hv05	hk_variants	講眞，歐洲風景好靚。	gong3 zin1 eu1 ziu1 fung1 gin3 hau3 liang5	眞 zin1 + 歐洲 eu1
+hv06	hk_variants	佢敎書敎了十幾年。	gi2 gau1 su1 gau5 liau3 sib8 gi1 ngien2	敎 gau1/gau5
+hv07	hk_variants	銀行滙款好方便。	ngiun2 hong2 fui5 kan3 hau3 fong1 pien5	滙 fui5
+hv08	hk_variants	神仙同凡人，祂好慈悲。	sin2 sien1 tung2 fam2 ngin2 ta1 hau3 cu2 bui1	祂 ta1
+hv09	hk_variants	手錶壞了，要去修。	siu3 biau1 fai5 liau3 iau5 hi5 siu1	手錶 biau1
+hv10	hk_variants	香菸對身體無益。	hiong1 ien1 dui5 sin1 ti3 vu2 id7	香菸 ien1
+hv11	hk_variants	臺北同臺灣南部好熱。	toi2 bed7 tung2 toi2 van1 nam2 pu5 hau3 ngied8	臺北 toi2 + 臺灣 toi2
+hv12	hk_variants	這裏群眾熱情歡迎客人。	ngia3 li1 kiun2 zung5 ngied8 cin2 fon1 ngiang2 hag7 ngin2	群眾 kiun2 zung5

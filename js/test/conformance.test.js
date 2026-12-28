@@ -18,15 +18,19 @@ import ToHakkaAPI, {
   HUIYANG_TONE_VALUES,
   ToHakka,
   VERSION,
+  applyNlFuzzy,
   customize,
   getHakka,
   getHakkaCandidates,
   getHakkaList,
   getHakkaText,
+  getHakkaTokens,
   getIpa,
   getIpaList,
   getIpaText,
+  getRubyHtml,
   hppToIpa,
+  stripTone,
 } from "../src/index.js";
 
 const TEST_DIR = dirname(fileURLToPath(import.meta.url));
@@ -147,8 +151,8 @@ function runCli(...args) {
   });
 }
 
-test("fixture contains all 17 G2P vectors and the custom vector", () => {
-  assert.equal(spec.cases.length, 17);
+test("fixture contains all 81 G2P vectors and the custom vector", () => {
+  assert.equal(spec.cases.length, 81);
   assert.equal(spec.custom_cases.length, 1);
 });
 
@@ -182,13 +186,12 @@ test("all G2P vectors match every conformance field", async (t) => {
 test("all G2P vectors match getHakkaCandidates", async (t) => {
   for (const [index, vector] of spec.cases.entries()) {
     await t.test(`candidates ${index + 1}: ${vector.input}`, () => {
-      assert.deepEqual(
-        getHakkaCandidates(vector.input),
-        CANDIDATE_EXPECTATIONS[vector.input],
-      );
+      const candidates = getHakkaCandidates(vector.input);
+      if (Object.hasOwn(CANDIDATE_EXPECTATIONS, vector.input)) {
+        assert.deepEqual(candidates, CANDIDATE_EXPECTATIONS[vector.input]);
+      }
 
       // Candidate structure must always agree with the primary list.
-      const candidates = getHakkaCandidates(vector.input);
       assert.equal(candidates.length, vector.hakka_list.length);
       for (const [pairIndex, [ch, pron]] of vector.hakka_list.entries()) {
         const [candidateChar, candidateProns] = candidates[pairIndex];
@@ -396,4 +399,82 @@ test("CLI: --format and --json modes", async (t) => {
     assert.equal(unknown.status, 2);
     assert.match(unknown.stderr, /unrecognized arguments/);
   });
+});
+
+test("Phase 2: extended H++ IPA, narrow, stripTone, and applyNlFuzzy", () => {
+  assert.equal(hppToIpa("tien1*2", "value"), "tʰien¹¹");
+  assert.equal(hppToIpa("tien1*", "chao"), "tʰien˦˦");
+  assert.equal(hppToIpa("tien01", "value"), "tʰien01");
+  assert.equal(hppToIpa("tien53", "chao"), "tʰien˥˧");
+  assert.equal(hppToIpa("'iu1", "class"), "ʔiu1");
+  assert.equal(hppToIpa("sann1", "class"), "sa\u03031");
+  assert.equal(hppToIpa("mh1", "value"), "m̩ʔ⁴⁴");
+  assert.equal(hppToIpa("1", "class"), "1");
+  assert.equal(hppToIpa("ngid7", "value", { narrow: true }), "ɲit̚¹");
+  assert.equal(hppToIpa("hag7", "value", { narrow: true }), "hak̚¹");
+  assert.equal(hppToIpa("gi1", "class", { narrow: true }), "ci1");
+  assert.equal(hppToIpa("hi5", "class", { narrow: true }), "çi5");
+  assert.equal(hppToIpa("ngid7", { toneStyle: "value", narrow: true }), "ɲit̚¹");
+  assert.equal(stripTone("tien1*2"), "tien");
+  assert.equal(stripTone("1"), "1");
+  assert.equal(applyNlFuzzy("nau3"), "lau3");
+  assert.equal(applyNlFuzzy("ngin2"), "ngin2");
+  assert.equal(applyNlFuzzy("n3"), "n3");
+  assert.equal(
+    getHakka("腦袋老人藍天南面", { nlFuzzy: true }),
+    "lau3 toi5 lau3 ngin2 lam2 tien1 lam2 mien5",
+  );
+});
+
+test("Phase 2: getHakkaTokens provenance and getRubyHtml escaping", () => {
+  const custom = customize({ 測試詞: "ced7 ci5 cu2", "𠊎": "ngai2" });
+  const tokens = custom.getHakkaTokens("日頭食邨飆測試詞𠊎！");
+  const byText = Object.fromEntries(tokens.map((tok) => [tok.text, tok.source]));
+  assert.equal(byText["日頭"], "word");
+  assert.equal(byText["食"], "char");
+  assert.equal(byText["邨"], "variant");
+  assert.equal(byText["飆"], "predicted");
+  assert.equal(byText["測試詞"], "custom");
+  assert.equal(byText["𠊎"], "custom");
+  assert.equal(byText["！"], "oov");
+
+  assert.equal(
+    getRubyHtml("日頭<b>&\"'</b>"),
+    "<ruby>日<rt>ngid7</rt></ruby><ruby>頭<rt>teu2</rt></ruby>&lt;b&gt;&amp;&quot;&#x27;&lt;/b&gt;",
+  );
+  assert.equal(
+    getRubyHtml("日頭", { toneless: true }),
+    "<ruby>日<rt>ngid</rt></ruby><ruby>頭<rt>teu</rt></ruby>",
+  );
+  assert.equal(ToHakkaAPI.getHakkaTokens, getHakkaTokens);
+  assert.equal(ToHakkaAPI.getRubyHtml, getRubyHtml);
+});
+
+test("Phase 2: CLI --stdin, --format ruby|toneless, --nl-fuzzy, --narrow, --tokens", () => {
+  const ruby = runCli("日頭", "--format", "ruby");
+  assert.equal(ruby.status, 0, ruby.stderr);
+  assert.equal(ruby.stdout, "<ruby>日<rt>ngid7</rt></ruby><ruby>頭<rt>teu2</rt></ruby>\n");
+
+  const toneless = runCli("日頭月光", "--format", "toneless");
+  assert.equal(toneless.status, 0, toneless.stderr);
+  assert.equal(toneless.stdout, "ngid teu ngied gong\n");
+
+  const fuzzy = runCli("腦袋人", "--nl-fuzzy");
+  assert.equal(fuzzy.status, 0, fuzzy.stderr);
+  assert.equal(fuzzy.stdout, "lau3 toi5 ngin2\n");
+
+  const narrow = runCli("日", "--format", "ipa-value", "--narrow");
+  assert.equal(narrow.status, 0, narrow.stderr);
+  assert.equal(narrow.stdout, "ɲit̚¹\n");
+
+  const toks = runCli("日頭！", "--json", "--tokens");
+  assert.equal(toks.status, 0, toks.stderr);
+  assert.deepEqual(JSON.parse(toks.stdout).map((item) => item.source), ["word", "oov"]);
+
+  const piped = spawnSync(process.execPath, [CLI_PATH, "--stdin", "--format", "toneless"], {
+    input: "日頭\n食飯\n",
+    encoding: "utf8",
+  });
+  assert.equal(piped.status, 0, piped.stderr);
+  assert.equal(piped.stdout, "ngid teu\nsid fan\n");
 });

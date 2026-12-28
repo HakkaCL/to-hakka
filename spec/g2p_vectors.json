@@ -437,6 +437,1234 @@
       "ipa_class": "hak7 ka1 va5",
       "ipa_value": "hak¹ ka⁴⁴ va⁵³",
       "ipa_chao": "hak˩ ka˦˦ va˥˧"
+    },
+    {
+      "input": "頭髮",
+      "hakka": "teu2 fad7",
+      "hakka_text": "頭(teu2)髮(fad7)",
+      "hakka_list": [
+        [
+          "頭",
+          "teu2"
+        ],
+        [
+          "髮",
+          "fad7"
+        ]
+      ],
+      "ipa_class": "tʰeu2 fat7",
+      "ipa_value": "tʰeu¹¹ fat¹",
+      "ipa_chao": "tʰeu˩˩ fat˩"
+    },
+    {
+      "input": "头发",
+      "hakka": "teu2 fad7",
+      "hakka_text": "头(teu2)发(fad7)",
+      "hakka_list": [
+        [
+          "头",
+          "teu2"
+        ],
+        [
+          "发",
+          "fad7"
+        ]
+      ],
+      "ipa_class": "tʰeu2 fat7",
+      "ipa_value": "tʰeu¹¹ fat¹",
+      "ipa_chao": "tʰeu˩˩ fat˩"
+    },
+    {
+      "input": "發展",
+      "hakka": "fad7 zien3",
+      "hakka_text": "發(fad7)展(zien3)",
+      "hakka_list": [
+        [
+          "發",
+          "fad7"
+        ],
+        [
+          "展",
+          "zien3"
+        ]
+      ],
+      "ipa_class": "fat7 tsien3",
+      "ipa_value": "fat¹ tsien³¹",
+      "ipa_chao": "fat˩ tsien˧˩"
+    },
+    {
+      "input": "发展",
+      "hakka": "fad7 zien3",
+      "hakka_text": "发(fad7)展(zien3)",
+      "hakka_list": [
+        [
+          "发",
+          "fad7"
+        ],
+        [
+          "展",
+          "zien3"
+        ]
+      ],
+      "ipa_class": "fat7 tsien3",
+      "ipa_value": "fat¹ tsien³¹",
+      "ipa_chao": "fat˩ tsien˧˩"
+    },
+    {
+      "input": "發現",
+      "hakka": "fad7 hien5",
+      "hakka_text": "發(fad7)現(hien5)",
+      "hakka_list": [
+        [
+          "發",
+          "fad7"
+        ],
+        [
+          "現",
+          "hien5"
+        ]
+      ],
+      "ipa_class": "fat7 hien5",
+      "ipa_value": "fat¹ hien⁵³",
+      "ipa_chao": "fat˩ hien˥˧"
+    },
+    {
+      "input": "发现",
+      "hakka": "fad7 hien5",
+      "hakka_text": "发(fad7)现(hien5)",
+      "hakka_list": [
+        [
+          "发",
+          "fad7"
+        ],
+        [
+          "现",
+          "hien5"
+        ]
+      ],
+      "ipa_class": "fat7 hien5",
+      "ipa_value": "fat¹ hien⁵³",
+      "ipa_chao": "fat˩ hien˥˧"
+    },
+    {
+      "input": "神聖",
+      "hakka": "sin2 sin5",
+      "hakka_text": "神(sin2)聖(sin5)",
+      "hakka_list": [
+        [
+          "神",
+          "sin2"
+        ],
+        [
+          "聖",
+          "sin5"
+        ]
+      ],
+      "ipa_class": "sin2 sin5",
+      "ipa_value": "sin¹¹ sin⁵³",
+      "ipa_chao": "sin˩˩ sin˥˧"
+    },
+    {
+      "input": "神圣",
+      "hakka": "sin2 sin5",
+      "hakka_text": "神(sin2)圣(sin5)",
+      "hakka_list": [
+        [
+          "神",
+          "sin2"
+        ],
+        [
+          "圣",
+          "sin5"
+        ]
+      ],
+      "ipa_class": "sin2 sin5",
+      "ipa_value": "sin¹¹ sin⁵³",
+      "ipa_chao": "sin˩˩ sin˥˧"
+    },
+    {
+      "input": "婦女",
+      "hakka": "fu5 ng3",
+      "hakka_text": "婦(fu5)女(ng3)",
+      "hakka_list": [
+        [
+          "婦",
+          "fu5"
+        ],
+        [
+          "女",
+          "ng3"
+        ]
+      ],
+      "ipa_class": "fu5 ŋ̍3",
+      "ipa_value": "fu⁵³ ŋ̍³¹",
+      "ipa_chao": "fu˥˧ ŋ̍˧˩"
+    },
+    {
+      "input": "妇女",
+      "hakka": "fu5 ng3",
+      "hakka_text": "妇(fu5)女(ng3)",
+      "hakka_list": [
+        [
+          "妇",
+          "fu5"
+        ],
+        [
+          "女",
+          "ng3"
+        ]
+      ],
+      "ipa_class": "fu5 ŋ̍3",
+      "ipa_value": "fu⁵³ ŋ̍³¹",
+      "ipa_chao": "fu˥˧ ŋ̍˧˩"
+    },
+    {
+      "input": "寧靜",
+      "hakka": "nen2 cin5",
+      "hakka_text": "寧(nen2)靜(cin5)",
+      "hakka_list": [
+        [
+          "寧",
+          "nen2"
+        ],
+        [
+          "靜",
+          "cin5"
+        ]
+      ],
+      "ipa_class": "nen2 tsʰin5",
+      "ipa_value": "nen¹¹ tsʰin⁵³",
+      "ipa_chao": "nen˩˩ tsʰin˥˧"
+    },
+    {
+      "input": "宁静",
+      "hakka": "nen2 cin5",
+      "hakka_text": "宁(nen2)静(cin5)",
+      "hakka_list": [
+        [
+          "宁",
+          "nen2"
+        ],
+        [
+          "静",
+          "cin5"
+        ]
+      ],
+      "ipa_class": "nen2 tsʰin5",
+      "ipa_value": "nen¹¹ tsʰin⁵³",
+      "ipa_chao": "nen˩˩ tsʰin˥˧"
+    },
+    {
+      "input": "價格",
+      "hakka": "ga5 gag7",
+      "hakka_text": "價(ga5)格(gag7)",
+      "hakka_list": [
+        [
+          "價",
+          "ga5"
+        ],
+        [
+          "格",
+          "gag7"
+        ]
+      ],
+      "ipa_class": "ka5 kak7",
+      "ipa_value": "ka⁵³ kak¹",
+      "ipa_chao": "ka˥˧ kak˩"
+    },
+    {
+      "input": "价格",
+      "hakka": "ga5 gag7",
+      "hakka_text": "价(ga5)格(gag7)",
+      "hakka_list": [
+        [
+          "价",
+          "ga5"
+        ],
+        [
+          "格",
+          "gag7"
+        ]
+      ],
+      "ipa_class": "ka5 kak7",
+      "ipa_value": "ka⁵³ kak¹",
+      "ipa_chao": "ka˥˧ kak˩"
+    },
+    {
+      "input": "兒童",
+      "hakka": "i2 tung2",
+      "hakka_text": "兒(i2)童(tung2)",
+      "hakka_list": [
+        [
+          "兒",
+          "i2"
+        ],
+        [
+          "童",
+          "tung2"
+        ]
+      ],
+      "ipa_class": "i2 tʰuŋ2",
+      "ipa_value": "i¹¹ tʰuŋ¹¹",
+      "ipa_chao": "i˩˩ tʰuŋ˩˩"
+    },
+    {
+      "input": "儿童",
+      "hakka": "i2 tung2",
+      "hakka_text": "儿(i2)童(tung2)",
+      "hakka_list": [
+        [
+          "儿",
+          "i2"
+        ],
+        [
+          "童",
+          "tung2"
+        ]
+      ],
+      "ipa_class": "i2 tʰuŋ2",
+      "ipa_value": "i¹¹ tʰuŋ¹¹",
+      "ipa_chao": "i˩˩ tʰuŋ˩˩"
+    },
+    {
+      "input": "什麼",
+      "hakka": "sib8 mo1",
+      "hakka_text": "什(sib8)麼(mo1)",
+      "hakka_list": [
+        [
+          "什",
+          "sib8"
+        ],
+        [
+          "麼",
+          "mo1"
+        ]
+      ],
+      "ipa_class": "sip8 mo1",
+      "ipa_value": "sip⁵ mo⁴⁴",
+      "ipa_chao": "sip˥ mo˦˦"
+    },
+    {
+      "input": "什么",
+      "hakka": "sib8 mo1",
+      "hakka_text": "什(sib8)么(mo1)",
+      "hakka_list": [
+        [
+          "什",
+          "sib8"
+        ],
+        [
+          "么",
+          "mo1"
+        ]
+      ],
+      "ipa_class": "sip8 mo1",
+      "ipa_value": "sip⁵ mo⁴⁴",
+      "ipa_chao": "sip˥ mo˦˦"
+    },
+    {
+      "input": "怎麼",
+      "hakka": "zen1 mo1",
+      "hakka_text": "怎(zen1)麼(mo1)",
+      "hakka_list": [
+        [
+          "怎",
+          "zen1"
+        ],
+        [
+          "麼",
+          "mo1"
+        ]
+      ],
+      "ipa_class": "tsen1 mo1",
+      "ipa_value": "tsen⁴⁴ mo⁴⁴",
+      "ipa_chao": "tsen˦˦ mo˦˦"
+    },
+    {
+      "input": "怎么",
+      "hakka": "zen1 mo1",
+      "hakka_text": "怎(zen1)么(mo1)",
+      "hakka_list": [
+        [
+          "怎",
+          "zen1"
+        ],
+        [
+          "么",
+          "mo1"
+        ]
+      ],
+      "ipa_class": "tsen1 mo1",
+      "ipa_value": "tsen⁴⁴ mo⁴⁴",
+      "ipa_chao": "tsen˦˦ mo˦˦"
+    },
+    {
+      "input": "歷史",
+      "hakka": "lid8 su3",
+      "hakka_text": "歷(lid8)史(su3)",
+      "hakka_list": [
+        [
+          "歷",
+          "lid8"
+        ],
+        [
+          "史",
+          "su3"
+        ]
+      ],
+      "ipa_class": "lit8 su3",
+      "ipa_value": "lit⁵ su³¹",
+      "ipa_chao": "lit˥ su˧˩"
+    },
+    {
+      "input": "历史",
+      "hakka": "lid8 su3",
+      "hakka_text": "历(lid8)史(su3)",
+      "hakka_list": [
+        [
+          "历",
+          "lid8"
+        ],
+        [
+          "史",
+          "su3"
+        ]
+      ],
+      "ipa_class": "lit8 su3",
+      "ipa_value": "lit⁵ su³¹",
+      "ipa_chao": "lit˥ su˧˩"
+    },
+    {
+      "input": "壓力",
+      "hakka": "eb7 lid8",
+      "hakka_text": "壓(eb7)力(lid8)",
+      "hakka_list": [
+        [
+          "壓",
+          "eb7"
+        ],
+        [
+          "力",
+          "lid8"
+        ]
+      ],
+      "ipa_class": "ep7 lit8",
+      "ipa_value": "ep¹ lit⁵",
+      "ipa_chao": "ep˩ lit˥"
+    },
+    {
+      "input": "压力",
+      "hakka": "eb7 lid8",
+      "hakka_text": "压(eb7)力(lid8)",
+      "hakka_list": [
+        [
+          "压",
+          "eb7"
+        ],
+        [
+          "力",
+          "lid8"
+        ]
+      ],
+      "ipa_class": "ep7 lit8",
+      "ipa_value": "ep¹ lit⁵",
+      "ipa_chao": "ep˩ lit˥"
+    },
+    {
+      "input": "社會",
+      "hakka": "sa1 fui5",
+      "hakka_text": "社(sa1)會(fui5)",
+      "hakka_list": [
+        [
+          "社",
+          "sa1"
+        ],
+        [
+          "會",
+          "fui5"
+        ]
+      ],
+      "ipa_class": "sa1 fui5",
+      "ipa_value": "sa⁴⁴ fui⁵³",
+      "ipa_chao": "sa˦˦ fui˥˧"
+    },
+    {
+      "input": "開會",
+      "hakka": "hoi1 fui5",
+      "hakka_text": "開(hoi1)會(fui5)",
+      "hakka_list": [
+        [
+          "開",
+          "hoi1"
+        ],
+        [
+          "會",
+          "fui5"
+        ]
+      ],
+      "ipa_class": "hoi1 fui5",
+      "ipa_value": "hoi⁴⁴ fui⁵³",
+      "ipa_chao": "hoi˦˦ fui˥˧"
+    },
+    {
+      "input": "委員會",
+      "hakka": "vui1 ien2 fui5",
+      "hakka_text": "委(vui1)員(ien2)會(fui5)",
+      "hakka_list": [
+        [
+          "委",
+          "vui1"
+        ],
+        [
+          "員",
+          "ien2"
+        ],
+        [
+          "會",
+          "fui5"
+        ]
+      ],
+      "ipa_class": "vui1 ien2 fui5",
+      "ipa_value": "vui⁴⁴ ien¹¹ fui⁵³",
+      "ipa_chao": "vui˦˦ ien˩˩ fui˥˧"
+    },
+    {
+      "input": "會員",
+      "hakka": "fui5 ien2",
+      "hakka_text": "會(fui5)員(ien2)",
+      "hakka_list": [
+        [
+          "會",
+          "fui5"
+        ],
+        [
+          "員",
+          "ien2"
+        ]
+      ],
+      "ipa_class": "fui5 ien2",
+      "ipa_value": "fui⁵³ ien¹¹",
+      "ipa_chao": "fui˥˧ ien˩˩"
+    },
+    {
+      "input": "會唔會",
+      "hakka": "voi5 m1 voi5",
+      "hakka_text": "會(voi5)唔(m1)會(voi5)",
+      "hakka_list": [
+        [
+          "會",
+          "voi5"
+        ],
+        [
+          "唔",
+          "m1"
+        ],
+        [
+          "會",
+          "voi5"
+        ]
+      ],
+      "ipa_class": "voi5 m̩1 voi5",
+      "ipa_value": "voi⁵³ m̩⁴⁴ voi⁵³",
+      "ipa_chao": "voi˥˧ m̩˦˦ voi˥˧"
+    },
+    {
+      "input": "会唔会",
+      "hakka": "voi5 m1 voi5",
+      "hakka_text": "会(voi5)唔(m1)会(voi5)",
+      "hakka_list": [
+        [
+          "会",
+          "voi5"
+        ],
+        [
+          "唔",
+          "m1"
+        ],
+        [
+          "会",
+          "voi5"
+        ]
+      ],
+      "ipa_class": "voi5 m̩1 voi5",
+      "ipa_value": "voi⁵³ m̩⁴⁴ voi⁵³",
+      "ipa_chao": "voi˥˧ m̩˦˦ voi˥˧"
+    },
+    {
+      "input": "會不會",
+      "hakka": "voi5 bud7 voi5",
+      "hakka_text": "會(voi5)不(bud7)會(voi5)",
+      "hakka_list": [
+        [
+          "會",
+          "voi5"
+        ],
+        [
+          "不",
+          "bud7"
+        ],
+        [
+          "會",
+          "voi5"
+        ]
+      ],
+      "ipa_class": "voi5 put7 voi5",
+      "ipa_value": "voi⁵³ put¹ voi⁵³",
+      "ipa_chao": "voi˥˧ put˩ voi˥˧"
+    },
+    {
+      "input": "我會去",
+      "hakka": "ngo1 voi5 hi5",
+      "hakka_text": "我(ngo1)會(voi5)去(hi5)",
+      "hakka_list": [
+        [
+          "我",
+          "ngo1"
+        ],
+        [
+          "會",
+          "voi5"
+        ],
+        [
+          "去",
+          "hi5"
+        ]
+      ],
+      "ipa_class": "ŋo1 voi5 hi5",
+      "ipa_value": "ŋo⁴⁴ voi⁵³ hi⁵³",
+      "ipa_chao": "ŋo˦˦ voi˥˧ hi˥˧"
+    },
+    {
+      "input": "幹活",
+      "hakka": "gon5 fad8",
+      "hakka_text": "幹(gon5)活(fad8)",
+      "hakka_list": [
+        [
+          "幹",
+          "gon5"
+        ],
+        [
+          "活",
+          "fad8"
+        ]
+      ],
+      "ipa_class": "kon5 fat8",
+      "ipa_value": "kon⁵³ fat⁵",
+      "ipa_chao": "kon˥˧ fat˥"
+    },
+    {
+      "input": "干活",
+      "hakka": "gon5 fad8",
+      "hakka_text": "干(gon5)活(fad8)",
+      "hakka_list": [
+        [
+          "干",
+          "gon5"
+        ],
+        [
+          "活",
+          "fad8"
+        ]
+      ],
+      "ipa_class": "kon5 fat8",
+      "ipa_value": "kon⁵³ fat⁵",
+      "ipa_chao": "kon˥˧ fat˥"
+    },
+    {
+      "input": "乾淨",
+      "hakka": "gon1 ciang5",
+      "hakka_text": "乾(gon1)淨(ciang5)",
+      "hakka_list": [
+        [
+          "乾",
+          "gon1"
+        ],
+        [
+          "淨",
+          "ciang5"
+        ]
+      ],
+      "ipa_class": "kon1 tsʰiaŋ5",
+      "ipa_value": "kon⁴⁴ tsʰiaŋ⁵³",
+      "ipa_chao": "kon˦˦ tsʰiaŋ˥˧"
+    },
+    {
+      "input": "干净",
+      "hakka": "gon1 ciang5",
+      "hakka_text": "干(gon1)净(ciang5)",
+      "hakka_list": [
+        [
+          "干",
+          "gon1"
+        ],
+        [
+          "净",
+          "ciang5"
+        ]
+      ],
+      "ipa_class": "kon1 tsʰiaŋ5",
+      "ipa_value": "kon⁴⁴ tsʰiaŋ⁵³",
+      "ipa_chao": "kon˦˦ tsʰiaŋ˥˧"
+    },
+    {
+      "input": "隻雞",
+      "hakka": "zag7 gai1",
+      "hakka_text": "隻(zag7)雞(gai1)",
+      "hakka_list": [
+        [
+          "隻",
+          "zag7"
+        ],
+        [
+          "雞",
+          "gai1"
+        ]
+      ],
+      "ipa_class": "tsak7 kai1",
+      "ipa_value": "tsak¹ kai⁴⁴",
+      "ipa_chao": "tsak˩ kai˦˦"
+    },
+    {
+      "input": "只鸡",
+      "hakka": "zag7 gai1",
+      "hakka_text": "只(zag7)鸡(gai1)",
+      "hakka_list": [
+        [
+          "只",
+          "zag7"
+        ],
+        [
+          "鸡",
+          "gai1"
+        ]
+      ],
+      "ipa_class": "tsak7 kai1",
+      "ipa_value": "tsak¹ kai⁴⁴",
+      "ipa_chao": "tsak˩ kai˦˦"
+    },
+    {
+      "input": "松樹",
+      "hakka": "cung2 su5",
+      "hakka_text": "松(cung2)樹(su5)",
+      "hakka_list": [
+        [
+          "松",
+          "cung2"
+        ],
+        [
+          "樹",
+          "su5"
+        ]
+      ],
+      "ipa_class": "tsʰuŋ2 su5",
+      "ipa_value": "tsʰuŋ¹¹ su⁵³",
+      "ipa_chao": "tsʰuŋ˩˩ su˥˧"
+    },
+    {
+      "input": "松树",
+      "hakka": "cung2 su5",
+      "hakka_text": "松(cung2)树(su5)",
+      "hakka_list": [
+        [
+          "松",
+          "cung2"
+        ],
+        [
+          "树",
+          "su5"
+        ]
+      ],
+      "ipa_class": "tsʰuŋ2 su5",
+      "ipa_value": "tsʰuŋ¹¹ su⁵³",
+      "ipa_chao": "tsʰuŋ˩˩ su˥˧"
+    },
+    {
+      "input": "輕鬆",
+      "hakka": "kiang1 sung1",
+      "hakka_text": "輕(kiang1)鬆(sung1)",
+      "hakka_list": [
+        [
+          "輕",
+          "kiang1"
+        ],
+        [
+          "鬆",
+          "sung1"
+        ]
+      ],
+      "ipa_class": "kʰiaŋ1 suŋ1",
+      "ipa_value": "kʰiaŋ⁴⁴ suŋ⁴⁴",
+      "ipa_chao": "kʰiaŋ˦˦ suŋ˦˦"
+    },
+    {
+      "input": "轻松",
+      "hakka": "kiang1 sung1",
+      "hakka_text": "轻(kiang1)松(sung1)",
+      "hakka_list": [
+        [
+          "轻",
+          "kiang1"
+        ],
+        [
+          "松",
+          "sung1"
+        ]
+      ],
+      "ipa_class": "kʰiaŋ1 suŋ1",
+      "ipa_value": "kʰiaŋ⁴⁴ suŋ⁴⁴",
+      "ipa_chao": "kʰiaŋ˦˦ suŋ˦˦"
+    },
+    {
+      "input": "關係",
+      "hakka": "gan1 he5",
+      "hakka_text": "關(gan1)係(he5)",
+      "hakka_list": [
+        [
+          "關",
+          "gan1"
+        ],
+        [
+          "係",
+          "he5"
+        ]
+      ],
+      "ipa_class": "kan1 he5",
+      "ipa_value": "kan⁴⁴ he⁵³",
+      "ipa_chao": "kan˦˦ he˥˧"
+    },
+    {
+      "input": "关系",
+      "hakka": "gan1 he5",
+      "hakka_text": "关(gan1)系(he5)",
+      "hakka_list": [
+        [
+          "关",
+          "gan1"
+        ],
+        [
+          "系",
+          "he5"
+        ]
+      ],
+      "ipa_class": "kan1 he5",
+      "ipa_value": "kan⁴⁴ he⁵³",
+      "ipa_chao": "kan˦˦ he˥˧"
+    },
+    {
+      "input": "我系客家人",
+      "hakka": "ngo1 he5 hag7 ga1 ngin2",
+      "hakka_text": "我(ngo1)系(he5)客(hag7)家(ga1)人(ngin2)",
+      "hakka_list": [
+        [
+          "我",
+          "ngo1"
+        ],
+        [
+          "系",
+          "he5"
+        ],
+        [
+          "客",
+          "hag7"
+        ],
+        [
+          "家",
+          "ga1"
+        ],
+        [
+          "人",
+          "ngin2"
+        ]
+      ],
+      "ipa_class": "ŋo1 he5 hak7 ka1 ŋin2",
+      "ipa_value": "ŋo⁴⁴ he⁵³ hak¹ ka⁴⁴ ŋin¹¹",
+      "ipa_chao": "ŋo˦˦ he˥˧ hak˩ ka˦˦ ŋin˩˩"
+    },
+    {
+      "input": "系統",
+      "hakka": "hi5 tung3",
+      "hakka_text": "系(hi5)統(tung3)",
+      "hakka_list": [
+        [
+          "系",
+          "hi5"
+        ],
+        [
+          "統",
+          "tung3"
+        ]
+      ],
+      "ipa_class": "hi5 tʰuŋ3",
+      "ipa_value": "hi⁵³ tʰuŋ³¹",
+      "ipa_chao": "hi˥˧ tʰuŋ˧˩"
+    },
+    {
+      "input": "系统",
+      "hakka": "hi5 tung3",
+      "hakka_text": "系(hi5)统(tung3)",
+      "hakka_list": [
+        [
+          "系",
+          "hi5"
+        ],
+        [
+          "统",
+          "tung3"
+        ]
+      ],
+      "ipa_class": "hi5 tʰuŋ3",
+      "ipa_value": "hi⁵³ tʰuŋ³¹",
+      "ipa_chao": "hi˥˧ tʰuŋ˧˩"
+    },
+    {
+      "input": "恢復",
+      "hakka": "foi1 fug8",
+      "hakka_text": "恢(foi1)復(fug8)",
+      "hakka_list": [
+        [
+          "恢",
+          "foi1"
+        ],
+        [
+          "復",
+          "fug8"
+        ]
+      ],
+      "ipa_class": "foi1 fuk8",
+      "ipa_value": "foi⁴⁴ fuk⁵",
+      "ipa_chao": "foi˦˦ fuk˥"
+    },
+    {
+      "input": "恢复",
+      "hakka": "foi1 fug8",
+      "hakka_text": "恢(foi1)复(fug8)",
+      "hakka_list": [
+        [
+          "恢",
+          "foi1"
+        ],
+        [
+          "复",
+          "fug8"
+        ]
+      ],
+      "ipa_class": "foi1 fuk8",
+      "ipa_value": "foi⁴⁴ fuk⁵",
+      "ipa_chao": "foi˦˦ fuk˥"
+    },
+    {
+      "input": "重複",
+      "hakka": "cung2 fug7",
+      "hakka_text": "重(cung2)複(fug7)",
+      "hakka_list": [
+        [
+          "重",
+          "cung2"
+        ],
+        [
+          "複",
+          "fug7"
+        ]
+      ],
+      "ipa_class": "tsʰuŋ2 fuk7",
+      "ipa_value": "tsʰuŋ¹¹ fuk¹",
+      "ipa_chao": "tsʰuŋ˩˩ fuk˩"
+    },
+    {
+      "input": "重复",
+      "hakka": "cung2 fug7",
+      "hakka_text": "重(cung2)复(fug7)",
+      "hakka_list": [
+        [
+          "重",
+          "cung2"
+        ],
+        [
+          "复",
+          "fug7"
+        ]
+      ],
+      "ipa_class": "tsʰuŋ2 fuk7",
+      "ipa_value": "tsʰuŋ¹¹ fuk¹",
+      "ipa_chao": "tsʰuŋ˩˩ fuk˩"
+    },
+    {
+      "input": "屋邨",
+      "hakka": "vug7 cun1",
+      "hakka_text": "屋(vug7)邨(cun1)",
+      "hakka_list": [
+        [
+          "屋",
+          "vug7"
+        ],
+        [
+          "邨",
+          "cun1"
+        ]
+      ],
+      "ipa_class": "vuk7 tsʰun1",
+      "ipa_value": "vuk¹ tsʰun⁴⁴",
+      "ipa_chao": "vuk˩ tsʰun˦˦"
+    },
+    {
+      "input": "綫索",
+      "hakka": "sien5 sog7",
+      "hakka_text": "綫(sien5)索(sog7)",
+      "hakka_list": [
+        [
+          "綫",
+          "sien5"
+        ],
+        [
+          "索",
+          "sog7"
+        ]
+      ],
+      "ipa_class": "sien5 sok7",
+      "ipa_value": "sien⁵³ sok¹",
+      "ipa_chao": "sien˥˧ sok˩"
+    },
+    {
+      "input": "麪包",
+      "hakka": "mien5 bau1",
+      "hakka_text": "麪(mien5)包(bau1)",
+      "hakka_list": [
+        [
+          "麪",
+          "mien5"
+        ],
+        [
+          "包",
+          "bau1"
+        ]
+      ],
+      "ipa_class": "mien5 pau1",
+      "ipa_value": "mien⁵³ pau⁴⁴",
+      "ipa_chao": "mien˥˧ pau˦˦"
+    },
+    {
+      "input": "好尞",
+      "hakka": "hau3 liau5",
+      "hakka_text": "好(hau3)尞(liau5)",
+      "hakka_list": [
+        [
+          "好",
+          "hau3"
+        ],
+        [
+          "尞",
+          "liau5"
+        ]
+      ],
+      "ipa_class": "hau3 liau5",
+      "ipa_value": "hau³¹ liau⁵³",
+      "ipa_chao": "hau˧˩ liau˥˧"
+    },
+    {
+      "input": "做麼个",
+      "hakka": "zo5 mo1 ge5",
+      "hakka_text": "做(zo5)麼(mo1)个(ge5)",
+      "hakka_list": [
+        [
+          "做",
+          "zo5"
+        ],
+        [
+          "麼",
+          "mo1"
+        ],
+        [
+          "个",
+          "ge5"
+        ]
+      ],
+      "ipa_class": "tso5 mo1 ke5",
+      "ipa_value": "tso⁵³ mo⁴⁴ ke⁵³",
+      "ipa_chao": "tso˥˧ mo˦˦ ke˥˧"
+    },
+    {
+      "input": "我當時",
+      "hakka": "ngo1 dong1 si2",
+      "hakka_text": "我(ngo1)當(dong1)時(si2)",
+      "hakka_list": [
+        [
+          "我",
+          "ngo1"
+        ],
+        [
+          "當",
+          "dong1"
+        ],
+        [
+          "時",
+          "si2"
+        ]
+      ],
+      "ipa_class": "ŋo1 toŋ1 si2",
+      "ipa_value": "ŋo⁴⁴ toŋ⁴⁴ si¹¹",
+      "ipa_chao": "ŋo˦˦ toŋ˦˦ si˩˩"
+    },
+    {
+      "input": "一時間",
+      "hakka": "id7 si2 gan1",
+      "hakka_text": "一(id7)時(si2)間(gan1)",
+      "hakka_list": [
+        [
+          "一",
+          "id7"
+        ],
+        [
+          "時",
+          "si2"
+        ],
+        [
+          "間",
+          "gan1"
+        ]
+      ],
+      "ipa_class": "it7 si2 kan1",
+      "ipa_value": "it¹ si¹¹ kan⁴⁴",
+      "ipa_chao": "it˩ si˩˩ kan˦˦"
+    },
+    {
+      "input": "大學生",
+      "hakka": "tai5 hog8 sang1",
+      "hakka_text": "大(tai5)學(hog8)生(sang1)",
+      "hakka_list": [
+        [
+          "大",
+          "tai5"
+        ],
+        [
+          "學",
+          "hog8"
+        ],
+        [
+          "生",
+          "sang1"
+        ]
+      ],
+      "ipa_class": "tʰai5 hok8 saŋ1",
+      "ipa_value": "tʰai⁵³ hok⁵ saŋ⁴⁴",
+      "ipa_chao": "tʰai˥˧ hok˥ saŋ˦˦"
+    },
+    {
+      "input": "中學生",
+      "hakka": "zung1 hog8 sang1",
+      "hakka_text": "中(zung1)學(hog8)生(sang1)",
+      "hakka_list": [
+        [
+          "中",
+          "zung1"
+        ],
+        [
+          "學",
+          "hog8"
+        ],
+        [
+          "生",
+          "sang1"
+        ]
+      ],
+      "ipa_class": "tsuŋ1 hok8 saŋ1",
+      "ipa_value": "tsuŋ⁴⁴ hok⁵ saŋ⁴⁴",
+      "ipa_chao": "tsuŋ˦˦ hok˥ saŋ˦˦"
+    },
+    {
+      "input": "小學生",
+      "hakka": "siau3 hog8 sang1",
+      "hakka_text": "小(siau3)學(hog8)生(sang1)",
+      "hakka_list": [
+        [
+          "小",
+          "siau3"
+        ],
+        [
+          "學",
+          "hog8"
+        ],
+        [
+          "生",
+          "sang1"
+        ]
+      ],
+      "ipa_class": "siau3 hok8 saŋ1",
+      "ipa_value": "siau³¹ hok⁵ saŋ⁴⁴",
+      "ipa_chao": "siau˧˩ hok˥ saŋ˦˦"
+    },
+    {
+      "input": "一定唔會",
+      "hakka": "id7 tin5 m1 voi5",
+      "hakka_text": "一(id7)定(tin5)唔(m1)會(voi5)",
+      "hakka_list": [
+        [
+          "一",
+          "id7"
+        ],
+        [
+          "定",
+          "tin5"
+        ],
+        [
+          "唔",
+          "m1"
+        ],
+        [
+          "會",
+          "voi5"
+        ]
+      ],
+      "ipa_class": "it7 tʰin5 m̩1 voi5",
+      "ipa_value": "it¹ tʰin⁵³ m̩⁴⁴ voi⁵³",
+      "ipa_chao": "it˩ tʰin˥˧ m̩˦˦ voi˥˧"
+    },
+    {
+      "input": "總會痛",
+      "hakka": "zung3 voi5 tung5",
+      "hakka_text": "總(zung3)會(voi5)痛(tung5)",
+      "hakka_list": [
+        [
+          "總",
+          "zung3"
+        ],
+        [
+          "會",
+          "voi5"
+        ],
+        [
+          "痛",
+          "tung5"
+        ]
+      ],
+      "ipa_class": "tsuŋ3 voi5 tʰuŋ5",
+      "ipa_value": "tsuŋ³¹ voi⁵³ tʰuŋ⁵³",
+      "ipa_chao": "tsuŋ˧˩ voi˥˧ tʰuŋ˥˧"
+    },
+    {
+      "input": "間中都會",
+      "hakka": "gan5 zung1 du1 voi5",
+      "hakka_text": "間(gan5)中(zung1)都(du1)會(voi5)",
+      "hakka_list": [
+        [
+          "間",
+          "gan5"
+        ],
+        [
+          "中",
+          "zung1"
+        ],
+        [
+          "都",
+          "du1"
+        ],
+        [
+          "會",
+          "voi5"
+        ]
+      ],
+      "ipa_class": "kan5 tsuŋ1 tu1 voi5",
+      "ipa_value": "kan⁵³ tsuŋ⁴⁴ tu⁴⁴ voi⁵³",
+      "ipa_chao": "kan˥˧ tsuŋ˦˦ tu˦˦ voi˥˧"
     }
   ],
   "custom_cases": [

@@ -1,15 +1,18 @@
 /**
  * Core Standard Huiyang Hakka G2P engine.
  *
- * The segmentation algorithm is a forward maximum match (FMM) over the word
- * lexicon, with per-character fallbacks and a simplified -> traditional bridge.
- * It is a direct port of `python/src/to_hakka/converter.py`, except that all
- * string traversal is done by Unicode code point so astral-plane characters
- * such as `𠊎` (U+2028E) behave exactly like they do in Python.
+ * The segmentation algorithm is a deterministic weighted Viterbi dynamic
+ * program over the word lexicon, with per-character fallbacks, provenance
+ * tracking, and a simplified -> traditional bridge. It mirrors
+ * `python/src/to_hakka/converter.py` identically.
  */
 
 import huiyangData from "../data/huiyang.json" with { type: "json" };
-import { hppToIpa } from "./ipa.js";
+import { applyNlFuzzy, hppToIpa, stripTone } from "./ipa.js";
+
+const LEN_UNIT = 1000;
+const DEFAULT_WORD_WEIGHT = 10;
+const CUSTOM_WORD_WEIGHT = 1_000_000;
 
 function codePointLength(text) {
   let length = 0;
@@ -19,10 +22,6 @@ function codePointLength(text) {
   return length;
 }
 
-/**
- * Mirror Python's `str.split()`: split on runs of whitespace and ignore
- * leading/trailing whitespace.
- */
 function splitSyllables(value) {
   const text = String(value).trim();
   return text === "" ? [] : text.split(/\s+/u);
@@ -33,6 +32,26 @@ function entriesOf(source) {
     return source.entries();
   }
   return Object.entries(source);
+}
+
+function escapeHtml(text) {
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#x27;");
+}
+
+function dedupNlFuzzy(prons) {
+  const out = [];
+  for (const pron of prons) {
+    const mapped = splitSyllables(pron).map((syl) => applyNlFuzzy(syl)).join(" ");
+    if (!out.includes(mapped)) {
+      out.push(mapped);
+    }
+  }
+  return out;
 }
 
 function normaliseChars(source) {
@@ -52,9 +71,92 @@ function normaliseWordList(value) {
     : [String(value)];
 }
 
-function buildWordTables(wordsSource, variantsSource) {
+function expandDefaultPron(word, chars, simpTrad) {
+  const syllables = [];
+  for (const ch of word) {
+    let charProns = chars.get(ch);
+    if (charProns === undefined) {
+      const trad = simpTrad.get(ch);
+      if (trad !== undefined) {
+        charProns = chars.get(trad);
+      }
+    }
+    if (charProns === undefined || charProns.length === 0) {
+      return null;
+    }
+    syllables.push(charProns[0]);
+  }
+  return syllables.join(" ");
+}
+
+function loadDefaultTables(data) {
+  const chars = new Map();
+  for (const [key, value] of Object.entries(data.chars)) {
+    if (Array.isArray(value)) {
+      chars.set(key, value.map((item) => String(item)));
+    } else {
+      chars.set(key, String(value).split("|").filter(Boolean));
+    }
+  }
+
+  const simpTrad = new Map(Object.entries(data.simpTrad));
+  const variantChars = new Set(Array.from(data.variantChars ?? ""));
+  const predictedChars = new Set(Array.from(data.predictedChars ?? ""));
   const words = new Map();
   const variants = new Map();
+  const wordWeights = new Map();
+
+  if (data.version === 2) {
+    for (const [word, value] of Object.entries(data.words)) {
+      if (typeof value === "number") {
+        const expanded = expandDefaultPron(word, chars, simpTrad);
+        if (expanded === null) {
+          continue;
+        }
+        words.set(word, expanded);
+        wordWeights.set(word, value);
+      } else {
+        const raw = String(value);
+        const sep = raw.indexOf("|");
+        if (sep === -1) {
+          const wt = Number(raw);
+          const expanded = expandDefaultPron(word, chars, simpTrad);
+          if (expanded === null) {
+            continue;
+          }
+          words.set(word, expanded);
+          wordWeights.set(word, Number.isFinite(wt) ? wt : DEFAULT_WORD_WEIGHT);
+        } else {
+          const wt = Number(raw.slice(0, sep));
+          const prons = raw.slice(sep + 1).split("|").filter(Boolean);
+          if (prons.length === 0) {
+            continue;
+          }
+          words.set(word, prons[0]);
+          if (prons.length > 1) {
+            variants.set(word, prons);
+          }
+          wordWeights.set(word, Number.isFinite(wt) ? wt : DEFAULT_WORD_WEIGHT);
+        }
+      }
+    }
+  } else {
+    for (const [word, value] of Object.entries(data.words)) {
+      words.set(word, String(value));
+      wordWeights.set(word, DEFAULT_WORD_WEIGHT);
+    }
+    for (const [word, values] of Object.entries(data.wordVariants ?? {})) {
+      variants.set(word, values.slice());
+    }
+  }
+
+  return { chars, words, variants, wordWeights, simpTrad, variantChars, predictedChars };
+}
+
+function buildWordTables(wordsSource, variantsSource, weightsSource) {
+  const words = new Map();
+  const variants = new Map();
+  const wordWeights = new Map();
 
   for (const [key, value] of entriesOf(wordsSource)) {
     const word = String(key);
@@ -63,6 +165,7 @@ function buildWordTables(wordsSource, variantsSource) {
     if (pronunciations.length > 1) {
       variants.set(word, pronunciations);
     }
+    wordWeights.set(word, DEFAULT_WORD_WEIGHT);
   }
 
   if (variantsSource !== undefined) {
@@ -76,34 +179,49 @@ function buildWordTables(wordsSource, variantsSource) {
       variants.set(word, pronunciations);
       if (!words.has(word)) {
         words.set(word, pronunciations[0]);
+        wordWeights.set(word, DEFAULT_WORD_WEIGHT);
       }
     }
   }
 
-  return { words, variants };
+  if (weightsSource !== undefined) {
+    for (const [key, value] of entriesOf(weightsSource)) {
+      wordWeights.set(String(key), Number(value));
+    }
+  }
+
+  return { words, variants, wordWeights };
 }
 
-const DEFAULT_CHARS = new Map(Object.entries(huiyangData.chars));
-const DEFAULT_WORDS = new Map(Object.entries(huiyangData.words));
-const DEFAULT_WORD_VARIANTS = new Map(
-  Object.entries(huiyangData.wordVariants ?? {}).map(([word, values]) => [
-    word,
-    values.slice(),
-  ]),
-);
-const DEFAULT_SIMP_TRAD = new Map(Object.entries(huiyangData.simpTrad));
+const DEFAULT_TABLES = loadDefaultTables(huiyangData);
+const DEFAULT_CHARS = DEFAULT_TABLES.chars;
+const DEFAULT_WORDS = DEFAULT_TABLES.words;
+const DEFAULT_WORD_VARIANTS = DEFAULT_TABLES.variants;
+const DEFAULT_WORD_WEIGHTS = DEFAULT_TABLES.wordWeights;
+const DEFAULT_SIMP_TRAD = DEFAULT_TABLES.simpTrad;
+const DEFAULT_VARIANT_CHARS = DEFAULT_TABLES.variantChars;
+const DEFAULT_PREDICTED_CHARS = DEFAULT_TABLES.predictedChars;
+const EMPTY_SET = new Set();
 
-const OPTION_KEYS = new Set(["chars", "words", "wordVariants", "simpTrad"]);
+const OPTION_KEYS = new Set([
+  "chars",
+  "words",
+  "wordVariants",
+  "wordWeights",
+  "simpTrad",
+  "variantChars",
+  "predictedChars",
+  "nlFuzzy",
+  "narrow",
+  "_customChars",
+  "_customWords",
+]);
 
 function isCharacterTable(value) {
   if (value instanceof Map) {
     return true;
   }
-  if (
-    value === null ||
-    typeof value !== "object" ||
-    Array.isArray(value)
-  ) {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) {
     return false;
   }
   const keys = Object.keys(value);
@@ -127,6 +245,29 @@ function maxWordLength(words, variants) {
   return maximum;
 }
 
+function parseIpaArgs(toneStyleOrOptions, options, defaultNarrow) {
+  if (toneStyleOrOptions !== null && typeof toneStyleOrOptions === "object") {
+    return {
+      toneStyle: toneStyleOrOptions.toneStyle ?? "class",
+      narrow:
+        toneStyleOrOptions.narrow === undefined
+          ? defaultNarrow
+          : Boolean(toneStyleOrOptions.narrow),
+      nlFuzzy:
+        toneStyleOrOptions.nlFuzzy === undefined
+          ? undefined
+          : Boolean(toneStyleOrOptions.nlFuzzy),
+    };
+  }
+  return {
+    toneStyle: toneStyleOrOptions ?? "class",
+    narrow:
+      options?.narrow === undefined ? defaultNarrow : Boolean(options.narrow),
+    nlFuzzy:
+      options?.nlFuzzy === undefined ? undefined : Boolean(options.nlFuzzy),
+  };
+}
+
 /**
  * A Standard Huiyang Hakka text-to-Hakka romanization converter.
  *
@@ -134,27 +275,6 @@ function maxWordLength(words, variants) {
  * and never changes the receiver or the shared default converter.
  */
 export class ToHakka {
-  /**
-   * @param {object} [options] Either an options object, a character table, or
-   *   (with `words`/`simpTrad`) the Python-style positional character table.
-   * @param {Record<string, string | string[]> | Map<string, string | string[]>} [words]
-   *   Word table for the positional constructor form.
-   * @param {Record<string, string> | Map<string, string>} [simpTrad]
-   *   Simplified-to-traditional map for the positional constructor form.
-   *
-   * Options-object form:
-   * @param {Record<string, string | string[]> | Map<string, string | string[]>} [options.chars]
-   *   Character -> H++ reading(s). `options.chars` replaces the built-in
-   *   character table; it is not merged with it.
-   * @param {Record<string, string | string[]> | Map<string, string | string[]>} [options.words]
-   *   Word -> primary H++ reading, or an array of readings (the first is
-   *   primary). `options.words` replaces the built-in word table.
-   * @param {Record<string, string[]> | Map<string, string[]>} [options.wordVariants]
-   *   Extra word readings. The built-in word table already stores its variants
-   *   here; custom tables may use it as well.
-   * @param {Record<string, string> | Map<string, string>} [options.simpTrad]
-   *   Simplified -> traditional character map. Replaces the built-in map.
-   */
   constructor(options = {}, words, simpTrad) {
     let opts;
     if (words !== undefined || simpTrad !== undefined) {
@@ -165,8 +285,7 @@ export class ToHakka {
       opts = options ?? {};
     }
 
-    this._chars =
-      opts.chars == null ? DEFAULT_CHARS : normaliseChars(opts.chars);
+    this._chars = opts.chars == null ? DEFAULT_CHARS : normaliseChars(opts.chars);
     this._simpTrad =
       opts.simpTrad == null
         ? DEFAULT_SIMP_TRAD
@@ -176,10 +295,27 @@ export class ToHakka {
               String(value),
             ]),
           );
+    this._variantChars =
+      opts.variantChars == null
+        ? opts.chars == null
+          ? DEFAULT_VARIANT_CHARS
+          : EMPTY_SET
+        : new Set(Array.from(opts.variantChars, (item) => String(item)));
+    this._predictedChars =
+      opts.predictedChars == null
+        ? opts.chars == null
+          ? DEFAULT_PREDICTED_CHARS
+          : EMPTY_SET
+        : new Set(Array.from(opts.predictedChars, (item) => String(item)));
 
-    if (opts.words == null && opts.wordVariants == null) {
+    if (
+      opts.words == null &&
+      opts.wordVariants == null &&
+      opts.wordWeights == null
+    ) {
       this._words = DEFAULT_WORDS;
       this._wordVariants = DEFAULT_WORD_VARIANTS;
+      this._wordWeights = DEFAULT_WORD_WEIGHTS;
     } else {
       const wordsSource = opts.words == null ? DEFAULT_WORDS : opts.words;
       const variantsSource =
@@ -188,27 +324,34 @@ export class ToHakka {
             ? DEFAULT_WORD_VARIANTS
             : undefined
           : opts.wordVariants;
-      const tables = buildWordTables(wordsSource, variantsSource);
+      const weightsSource =
+        opts.wordWeights == null
+          ? opts.words == null
+            ? DEFAULT_WORD_WEIGHTS
+            : undefined
+          : opts.wordWeights;
+      const tables = buildWordTables(wordsSource, variantsSource, weightsSource);
       this._words = tables.words;
       this._wordVariants = tables.variants;
+      this._wordWeights = tables.wordWeights;
     }
 
+    this._nlFuzzy = Boolean(opts.nlFuzzy);
+    this._narrow = Boolean(opts.narrow);
+    this._customChars =
+      opts._customChars instanceof Set ? opts._customChars : EMPTY_SET;
+    this._customWords =
+      opts._customWords instanceof Set ? opts._customWords : EMPTY_SET;
     this._maxWordLength = maxWordLength(this._words, this._wordVariants);
   }
 
-  /**
-   * Return a new converter with word/character overrides applied.
-   *
-   * A value of `null` or `undefined` removes an existing entry, allowing the
-   * forward maximum matcher to fall back to shorter words or characters.
-   *
-   * @param {Record<string, string | string[] | null | undefined> | Map<string, string | string[] | null | undefined>} entries
-   * @returns {ToHakka}
-   */
   customize(entries) {
     const chars = new Map(this._chars);
     const words = new Map(this._words);
     const variants = new Map(this._wordVariants);
+    const wordWeights = new Map(this._wordWeights);
+    const customChars = new Set(this._customChars);
+    const customWords = new Set(this._customWords);
 
     for (const [rawKey, rawValue] of entriesOf(entries ?? {})) {
       const key = String(rawKey);
@@ -219,13 +362,16 @@ export class ToHakka {
       if (codePointLength(key) === 1) {
         if (rawValue === null || rawValue === undefined) {
           chars.delete(key);
+          customChars.delete(key);
         } else if (Array.isArray(rawValue)) {
           chars.set(
             key,
             rawValue.map((item) => String(item).trim()),
           );
+          customChars.add(key);
         } else {
           chars.set(key, [String(rawValue).trim()]);
+          customChars.add(key);
         }
         continue;
       }
@@ -233,6 +379,8 @@ export class ToHakka {
       if (rawValue === null || rawValue === undefined) {
         words.delete(key);
         variants.delete(key);
+        wordWeights.delete(key);
+        customWords.delete(key);
         continue;
       }
 
@@ -245,13 +393,22 @@ export class ToHakka {
       } else {
         variants.delete(key);
       }
+      wordWeights.set(key, CUSTOM_WORD_WEIGHT);
+      customWords.add(key);
     }
 
     return new ToHakka({
       chars,
       words,
       wordVariants: variants,
+      wordWeights,
       simpTrad: this._simpTrad,
+      variantChars: this._variantChars,
+      predictedChars: this._predictedChars,
+      nlFuzzy: this._nlFuzzy,
+      narrow: this._narrow,
+      _customChars: customChars,
+      _customWords: customWords,
     });
   }
 
@@ -264,67 +421,174 @@ export class ToHakka {
     return out;
   }
 
-  _lookupExactWordProns(word) {
+  _lookupExactWordEntry(word) {
     const direct = this._words.get(word);
     if (direct === undefined) {
       return null;
     }
     const variants = this._wordVariants.get(word);
-    return variants === undefined ? [direct] : variants;
+    const prons = variants === undefined ? [direct] : variants;
+    const weight = this._wordWeights.get(word) ?? DEFAULT_WORD_WEIGHT;
+    const source = this._customWords.has(word) ? "custom" : "word";
+    return { prons, weight, source };
   }
 
-  _lookupWordProns(word) {
-    const direct = this._lookupExactWordProns(word);
+  _lookupWordEntry(word) {
+    const direct = this._lookupExactWordEntry(word);
     if (direct !== null) {
       return direct;
     }
     const traditional = this._toTradStr(word);
     if (traditional !== word) {
-      return this._lookupExactWordProns(traditional);
+      return this._lookupExactWordEntry(traditional);
     }
     return null;
   }
 
-  _lookupCharProns(ch) {
+  _charSource(resolvedChar) {
+    if (this._customChars.has(resolvedChar)) {
+      return "custom";
+    }
+    if (this._variantChars.has(resolvedChar)) {
+      return "variant";
+    }
+    if (this._predictedChars.has(resolvedChar)) {
+      return "predicted";
+    }
+    return "char";
+  }
+
+  _lookupCharWithSource(ch) {
     const direct = this._chars.get(ch);
     if (direct !== undefined) {
-      return direct;
+      return { prons: direct, source: this._charSource(ch) };
     }
     const traditional = this._simpTrad.get(ch);
     if (traditional !== undefined) {
-      return this._chars.get(traditional) ?? null;
+      const tradProns = this._chars.get(traditional);
+      if (tradProns !== undefined) {
+        return { prons: tradProns, source: this._charSource(traditional) };
+      }
     }
-    return null;
+    return { prons: [], source: "oov" };
+  }
+
+  _lookupCharProns(ch) {
+    const { prons, source } = this._lookupCharWithSource(ch);
+    return source === "oov" ? null : prons;
+  }
+
+  _segmentViterbi(characters) {
+    const count = characters.length;
+    const dp = new Array(count + 1).fill(0);
+    const nextEnd = new Array(count + 1).fill(count);
+    const matched = new Array(count).fill(null);
+
+    for (let index = count - 1; index >= 0; index -= 1) {
+      let bestScore = -1;
+      let bestEnd = index + 1;
+      let bestMatch = null;
+      const upper = Math.min(this._maxWordLength, count - index);
+
+      for (let length = upper; length > 1; length -= 1) {
+        const chunk = characters.slice(index, index + length).join("");
+        const entry = this._lookupWordEntry(chunk);
+        if (entry === null) {
+          continue;
+        }
+        const { prons, weight, source } = entry;
+        if (prons.length === 0 || splitSyllables(prons[0]).length !== length) {
+          continue;
+        }
+        const candidateScore = (length - 1) * LEN_UNIT + weight + dp[index + length];
+        if (candidateScore > bestScore) {
+          bestScore = candidateScore;
+          bestEnd = index + length;
+          bestMatch = { prons, source };
+        }
+      }
+
+      if (dp[index + 1] > bestScore) {
+        bestScore = dp[index + 1];
+        bestEnd = index + 1;
+        bestMatch = null;
+      }
+
+      dp[index] = bestScore;
+      nextEnd[index] = bestEnd;
+      matched[index] = bestMatch;
+    }
+
+    return { nextEnd, matched };
+  }
+
+  /**
+   * Segment `text` into word/char tokens with provenance source.
+   *
+   * @param {string} text
+   * @param {{ nlFuzzy?: boolean }} [options={}]
+   * @returns {Array<{ text: string, prons: string[], source: "word" | "char" | "variant" | "predicted" | "custom" | "oov" }>}
+   */
+  getHakkaTokens(text, options = {}) {
+    const characters = Array.from(text);
+    const count = characters.length;
+    if (count === 0) {
+      return [];
+    }
+    const useFuzzy =
+      options?.nlFuzzy === undefined ? this._nlFuzzy : Boolean(options.nlFuzzy);
+    const { nextEnd, matched } = this._segmentViterbi(characters);
+    const result = [];
+    let index = 0;
+
+    while (index < count) {
+      const end = nextEnd[index];
+      const match = matched[index];
+      if (match !== null) {
+        const prons = useFuzzy ? dedupNlFuzzy(match.prons) : match.prons.slice();
+        result.push({
+          text: characters.slice(index, end).join(""),
+          prons,
+          source: match.source,
+        });
+      } else {
+        const ch = characters[index];
+        const { prons, source } = this._lookupCharWithSource(ch);
+        const outProns =
+          useFuzzy && prons.length > 0 ? dedupNlFuzzy(prons) : prons.slice();
+        result.push({ text: ch, prons: outProns, source });
+      }
+      index = end;
+    }
+
+    return result;
   }
 
   /**
    * Convert `text` into per-character `(char, candidates)` pairs in H++.
    *
    * @param {string} text
+   * @param {{ nlFuzzy?: boolean }} [options={}]
    * @returns {Array<[string, string[]]>}
    */
-  getHakkaCandidates(text) {
+  getHakkaCandidates(text, options = {}) {
     const characters = Array.from(text);
     const count = characters.length;
+    if (count === 0) {
+      return [];
+    }
+    const useFuzzy =
+      options?.nlFuzzy === undefined ? this._nlFuzzy : Boolean(options.nlFuzzy);
+    const { nextEnd, matched } = this._segmentViterbi(characters);
     const result = [];
     let index = 0;
 
     while (index < count) {
-      let matchedWord = false;
-      const upper = Math.min(this._maxWordLength, count - index);
-
-      for (let length = upper; length > 1; length -= 1) {
-        const chunk = characters.slice(index, index + length).join("");
-        const wordProns = this._lookupWordProns(chunk);
-        if (wordProns === null) {
-          continue;
-        }
-
-        const primarySyllables = splitSyllables(wordProns[0]);
-        if (primarySyllables.length !== length) {
-          continue;
-        }
-
+      const match = matched[index];
+      const end = nextEnd[index];
+      if (match !== null) {
+        const wordProns = match.prons;
+        const length = end - index;
         for (let position = 0; position < length; position += 1) {
           const ch = characters[index + position];
           const candidates = [];
@@ -349,117 +613,94 @@ export class ToHakka {
             }
           }
 
-          result.push([ch, candidates]);
+          result.push([ch, useFuzzy ? dedupNlFuzzy(candidates) : candidates]);
         }
-
-        index += length;
-        matchedWord = true;
-        break;
-      }
-
-      if (!matchedWord) {
+      } else {
         const ch = characters[index];
         const charProns = this._lookupCharProns(ch);
+        const candidates =
+          charProns === null || charProns.length === 0 ? [] : charProns.slice();
         result.push([
           ch,
-          charProns === null || charProns.length === 0
-            ? []
-            : charProns.slice(),
+          useFuzzy && candidates.length > 0
+            ? dedupNlFuzzy(candidates)
+            : candidates,
         ]);
-        index += 1;
       }
+      index = end;
     }
 
     return result;
   }
 
-  /**
-   * Convert `text` into per-character `(char, hpp | null)` pairs.
-   *
-   * @param {string} text
-   * @returns {Array<[string, string | null]>}
-   */
-  getHakkaList(text) {
+  getHakkaList(text, options = {}) {
     const result = [];
-    for (const [ch, candidates] of this.getHakkaCandidates(text)) {
+    for (const [ch, candidates] of this.getHakkaCandidates(text, options)) {
       result.push([ch, candidates.length > 0 ? candidates[0] : null]);
     }
     return result;
   }
 
-  /**
-   * Annotate `text` inline with H++ readings: `今(gim1)日(ngid7)`.
-   *
-   * @param {string} text
-   * @returns {string}
-   */
-  getHakkaText(text) {
+  getHakkaText(text, options = {}) {
     let out = "";
-    for (const [ch, pron] of this.getHakkaList(text)) {
+    for (const [ch, pron] of this.getHakkaList(text, options)) {
       out += pron === null ? ch : `${ch}(${pron})`;
     }
     return out;
   }
 
-  /**
-   * Return space-separated H++ syllables for recognized characters.
-   *
-   * @param {string} text
-   * @returns {string}
-   */
-  getHakka(text) {
+  getHakka(text, options = {}) {
+    const toneless = Boolean(options?.toneless);
     const syllables = [];
-    for (const [, pron] of this.getHakkaList(text)) {
+    for (const [, pron] of this.getHakkaList(text, options)) {
       if (pron !== null) {
-        syllables.push(pron);
+        syllables.push(toneless ? stripTone(pron) : pron);
       }
     }
     return syllables.join(" ");
   }
 
-  /**
-   * Convert `text` into per-character `(char, ipa | null)` pairs.
-   *
-   * @param {string} text
-   * @param {"class" | "value" | "chao"} [toneStyle="class"]
-   * @returns {Array<[string, string | null]>}
-   */
-  getIpaList(text, toneStyle = "class") {
+  getRubyHtml(text, options = {}) {
+    const toneless = Boolean(options?.toneless);
+    let out = "";
+    for (const [ch, pron] of this.getHakkaList(text, options)) {
+      const escCh = escapeHtml(ch);
+      if (pron === null) {
+        out += escCh;
+      } else {
+        const rt = toneless ? stripTone(pron) : pron;
+        out += `<ruby>${escCh}<rt>${escapeHtml(rt)}</rt></ruby>`;
+      }
+    }
+    return out;
+  }
+
+  getIpaList(text, toneStyle = "class", options = {}) {
+    const parsed = parseIpaArgs(toneStyle, options, this._narrow);
     const result = [];
-    for (const [ch, pron] of this.getHakkaList(text)) {
+    for (const [ch, pron] of this.getHakkaList(
+      text,
+      parsed.nlFuzzy === undefined ? undefined : { nlFuzzy: parsed.nlFuzzy },
+    )) {
       result.push([
         ch,
-        pron === null ? null : hppToIpa(pron, toneStyle),
+        pron === null ? null : hppToIpa(pron, parsed.toneStyle, { narrow: parsed.narrow }),
       ]);
     }
     return result;
   }
 
-  /**
-   * Annotate `text` inline with IPA readings: `今[kim⁴⁴]日[ŋit¹]`.
-   *
-   * @param {string} text
-   * @param {"class" | "value" | "chao"} [toneStyle="class"]
-   * @returns {string}
-   */
-  getIpaText(text, toneStyle = "class") {
+  getIpaText(text, toneStyle = "class", options = {}) {
     let out = "";
-    for (const [ch, pron] of this.getIpaList(text, toneStyle)) {
+    for (const [ch, pron] of this.getIpaList(text, toneStyle, options)) {
       out += pron === null ? ch : `${ch}[${pron}]`;
     }
     return out;
   }
 
-  /**
-   * Return space-separated IPA syllables for recognized characters.
-   *
-   * @param {string} text
-   * @param {"class" | "value" | "chao"} [toneStyle="class"]
-   * @returns {string}
-   */
-  getIpa(text, toneStyle = "class") {
+  getIpa(text, toneStyle = "class", options = {}) {
     const syllables = [];
-    for (const [, pron] of this.getIpaList(text, toneStyle)) {
+    for (const [, pron] of this.getIpaList(text, toneStyle, options)) {
       if (pron !== null) {
         syllables.push(pron);
       }
@@ -478,71 +719,42 @@ function getDefaultConverter() {
   return defaultConverter;
 }
 
-/**
- * @param {string} text
- * @returns {Array<[string, string | null]>}
- */
-export function getHakkaList(text) {
-  return getDefaultConverter().getHakkaList(text);
+export function getHakkaTokens(text, options = {}) {
+  return getDefaultConverter().getHakkaTokens(text, options);
 }
 
-/**
- * @param {string} text
- * @returns {string}
- */
-export function getHakkaText(text) {
-  return getDefaultConverter().getHakkaText(text);
+export function getHakkaList(text, options = {}) {
+  return getDefaultConverter().getHakkaList(text, options);
 }
 
-/**
- * @param {string} text
- * @returns {string}
- */
-export function getHakka(text) {
-  return getDefaultConverter().getHakka(text);
+export function getHakkaText(text, options = {}) {
+  return getDefaultConverter().getHakkaText(text, options);
 }
 
-/**
- * @param {string} text
- * @returns {Array<[string, string[]]>}
- */
-export function getHakkaCandidates(text) {
-  return getDefaultConverter().getHakkaCandidates(text);
+export function getHakka(text, options = {}) {
+  return getDefaultConverter().getHakka(text, options);
 }
 
-/**
- * @param {string} text
- * @param {"class" | "value" | "chao"} [toneStyle="class"]
- * @returns {Array<[string, string | null]>}
- */
-export function getIpaList(text, toneStyle = "class") {
-  return getDefaultConverter().getIpaList(text, toneStyle);
+export function getRubyHtml(text, options = {}) {
+  return getDefaultConverter().getRubyHtml(text, options);
 }
 
-/**
- * @param {string} text
- * @param {"class" | "value" | "chao"} [toneStyle="class"]
- * @returns {string}
- */
-export function getIpaText(text, toneStyle = "class") {
-  return getDefaultConverter().getIpaText(text, toneStyle);
+export function getHakkaCandidates(text, options = {}) {
+  return getDefaultConverter().getHakkaCandidates(text, options);
 }
 
-/**
- * @param {string} text
- * @param {"class" | "value" | "chao"} [toneStyle="class"]
- * @returns {string}
- */
-export function getIpa(text, toneStyle = "class") {
-  return getDefaultConverter().getIpa(text, toneStyle);
+export function getIpaList(text, toneStyle = "class", options = {}) {
+  return getDefaultConverter().getIpaList(text, toneStyle, options);
 }
 
-/**
- * Return a new converter with custom entries applied to the default tables.
- *
- * @param {Record<string, string | string[] | null | undefined> | Map<string, string | string[] | null | undefined>} entries
- * @returns {ToHakka}
- */
+export function getIpaText(text, toneStyle = "class", options = {}) {
+  return getDefaultConverter().getIpaText(text, toneStyle, options);
+}
+
+export function getIpa(text, toneStyle = "class", options = {}) {
+  return getDefaultConverter().getIpa(text, toneStyle, options);
+}
+
 export function customize(entries) {
   return getDefaultConverter().customize(entries);
 }

@@ -6,9 +6,12 @@
  * Usage:
  *   to-hakka "𠊎係客家人" --inline
  *   to-hakka "日頭月光" --format ipa-value
- *   to-hakka "日頭月光" --json
+ *   to-hakka "日頭月光" --format ruby
+ *   printf "日頭\n食飯\n" | to-hakka --stdin --format toneless
+ *   to-hakka "日頭月光" --json --tokens
  */
 
+import { readFileSync } from "node:fs";
 import process from "node:process";
 
 import {
@@ -16,23 +19,27 @@ import {
   getHakka,
   getHakkaList,
   getHakkaText,
+  getHakkaTokens,
   getIpa,
   getIpaList,
   getIpaText,
+  getRubyHtml,
+  stripTone,
 } from "../src/index.js";
 
-const FORMATS = new Set(["hpp", "ipa", "ipa-value", "ipa-chao"]);
+const FORMATS = new Set(["hpp", "toneless", "ruby", "ipa", "ipa-value", "ipa-chao"]);
 const IPA_STYLES = {
   ipa: "class",
   "ipa-value": "value",
   "ipa-chao": "chao",
 };
 
-const HELP = `usage: to-hakka [-h] [--version] [--inline]
-                 [--format {hpp,ipa,ipa-value,ipa-chao}] [--json]
-                 text
+const HELP = `usage: to-hakka [-h] [--version] [--stdin] [--inline]
+                 [--format {hpp,toneless,ruby,ipa,ipa-value,ipa-chao}]
+                 [--nl-fuzzy] [--narrow] [--tokens] [--json]
+                 [text]
 
-Convert Chinese text to Standard Huiyang Hakka (H++ / IPA).
+Convert Chinese text to Standard Huiyang Hakka (H++ / Ruby / IPA).
 
 positional arguments:
   text                  Input Chinese text (Traditional or Simplified)
@@ -40,9 +47,13 @@ positional arguments:
 options:
   -h, --help            show this help message and exit
   --version             show program's version number and exit
+  --stdin               read input text from stdin
   --inline              annotate characters inline
-  --format {hpp,ipa,ipa-value,ipa-chao}
+  --format {hpp,toneless,ruby,ipa,ipa-value,ipa-chao}
                         output phonetic format (default: hpp)
+  --nl-fuzzy            fold leading n- (not ng-) to l-
+  --narrow              use narrow IPA transcription
+  --tokens              with --json, output segmented tokens with provenance source
   --json                output JSON token list
 `;
 
@@ -52,8 +63,12 @@ function fail(message) {
 }
 
 function parseArguments(argv) {
+  let stdin = false;
   let inline = false;
   let json = false;
+  let nlFuzzy = false;
+  let narrow = false;
+  let tokens = false;
   let format = "hpp";
   let text = null;
   let endOfOptions = false;
@@ -82,8 +97,28 @@ function parseArguments(argv) {
       return { help: true };
     }
 
+    if (argument === "--stdin") {
+      stdin = true;
+      continue;
+    }
+
     if (argument === "--inline") {
       inline = true;
+      continue;
+    }
+
+    if (argument === "--nl-fuzzy") {
+      nlFuzzy = true;
+      continue;
+    }
+
+    if (argument === "--narrow") {
+      narrow = true;
+      continue;
+    }
+
+    if (argument === "--tokens") {
+      tokens = true;
       continue;
     }
 
@@ -118,15 +153,59 @@ function parseArguments(argv) {
 
   if (!FORMATS.has(format)) {
     return {
-      error: `argument --format: invalid choice: '${format}' (choose from 'hpp', 'hpp', 'ipa', 'ipa-value', 'ipa-chao')`,
+      error: `argument --format: invalid choice: '${format}' (choose from 'hpp', 'toneless', 'ruby', 'ipa', 'ipa-value', 'ipa-chao')`,
     };
   }
 
-  if (text === null) {
+  if (text === null && !stdin) {
     return { error: "the following arguments are required: text" };
   }
 
-  return { inline, json, format, text };
+  return { stdin, inline, json, nlFuzzy, narrow, tokens, format, text };
+}
+
+function renderText(text, { format, inline, nlFuzzy, narrow }) {
+  if (format === "hpp") {
+    return inline
+      ? getHakkaText(text, { nlFuzzy })
+      : getHakka(text, { nlFuzzy });
+  }
+  if (format === "toneless") {
+    if (inline) {
+      let out = "";
+      for (const [ch, pron] of getHakkaList(text, { nlFuzzy })) {
+        out += pron === null ? ch : `${ch}(${stripTone(pron)})`;
+      }
+      return out;
+    }
+    return getHakka(text, { nlFuzzy, toneless: true });
+  }
+  if (format === "ruby") {
+    return getRubyHtml(text, { nlFuzzy });
+  }
+  const ipaStyle = IPA_STYLES[format];
+  return inline
+    ? getIpaText(text, ipaStyle, { narrow, nlFuzzy })
+    : getIpa(text, ipaStyle, { narrow, nlFuzzy });
+}
+
+function renderJson(text, { format, nlFuzzy, narrow, tokens }) {
+  if (tokens) {
+    return JSON.stringify(getHakkaTokens(text, { nlFuzzy }), null, 2);
+  }
+  let pairs;
+  if (format === "hpp" || format === "ruby") {
+    pairs = getHakkaList(text, { nlFuzzy });
+  } else if (format === "toneless") {
+    pairs = getHakkaList(text, { nlFuzzy }).map(([ch, pron]) => [
+      ch,
+      pron === null ? null : stripTone(pron),
+    ]);
+  } else {
+    pairs = getIpaList(text, IPA_STYLES[format], { narrow, nlFuzzy });
+  }
+  const items = pairs.map(([char, pron]) => ({ char, pron }));
+  return JSON.stringify(items, null, 2);
 }
 
 function main(argv) {
@@ -147,28 +226,29 @@ function main(argv) {
     return 2;
   }
 
-  const { inline, json, format, text } = parsed;
-  const ipaStyle = Object.hasOwn(IPA_STYLES, format) ? IPA_STYLES[format] : null;
-
-  if (json) {
-    const pairs =
-      ipaStyle === null
-        ? getHakkaList(text)
-        : getIpaList(text, ipaStyle);
-    const tokens = pairs.map(([char, pron]) => ({ char, pron }));
-    process.stdout.write(`${JSON.stringify(tokens, null, 2)}\n`);
+  if (parsed.stdin) {
+    const raw = readFileSync(0, "utf8");
+    if (parsed.json) {
+      const text = raw.replace(/\r?\n$/, "");
+      process.stdout.write(`${renderJson(text, parsed)}\n`);
+      return 0;
+    }
+    if (raw !== "") {
+      const stripped = raw.replace(/\r?\n$/, "");
+      const lines = stripped.split(/\r?\n/);
+      for (const line of lines) {
+        process.stdout.write(`${renderText(line, parsed)}\n`);
+      }
+    }
     return 0;
   }
 
-  let output;
-  if (ipaStyle === null) {
-    output = inline ? getHakkaText(text) : getHakka(text);
-  } else {
-    output = inline
-      ? getIpaText(text, ipaStyle)
-      : getIpa(text, ipaStyle);
+  if (parsed.json) {
+    process.stdout.write(`${renderJson(parsed.text, parsed)}\n`);
+    return 0;
   }
-  process.stdout.write(`${output}\n`);
+
+  process.stdout.write(`${renderText(parsed.text, parsed)}\n`);
   return 0;
 }
 

@@ -41,7 +41,8 @@ cargo add to-hakka
 - **六調**：`1` 陰平（44）、`2` 陽平（11）、`3` 上聲（31）、`5` 去聲（53）、`7` 陰入（1）、`8` 陽入（5）
 - **聲母（17，含零聲母）**：`b p m f v / d t n l / g k ng h / z c s / ∅`（泥來分立）
 - **核心韻類**：三四等保留 `ien`/`ied`（天 `tien1`、月 `ngied8`）、遇合三知章組讀 `u`（豬 `zu1`、書 `su1`）、流攝讀 `eu`（頭 `teu2`、狗 `geu3`、歐 `eu1`）、古濁去歸去聲 `5`（病 `piang5`、飯 `fan5`）
-- **內置詞庫**：11,855 字、26,348 詞、3,068 組簡繁對照（繁簡輸入無縫支援，詞級正向最大匹配多音字消歧，總體積約 770 KB–990 KB）
+- **內置詞庫**：9,608 運行時單字（含 `v` 異體／`p` 推導來源標記）、28,184 詞（28,475 條目，含現代文白差集與簡體別名）、2,327 組清洗簡繁對照；詞頻加權 Viterbi DP 切分消歧，精簡 TSV 共約 560 KB、JS `huiyang.json` 647 KB
+- **輕量接口**：`get_hakka_tokens()`（詞界與 `word/char/variant/predicted/custom/oov` 溯源）、`get_ruby_html()`、`nl_fuzzy`（單向 `n- → l-`）、完整 H++ 與嚴式 IPA（`narrow=True`）、CLI `--stdin` / `--format ruby|toneless` / `--tokens`
 
 ---
 
@@ -100,9 +101,11 @@ to-hakka "天人" --format ipa-value
 ## 詞庫與測試向量重建
 
 ```bash
-python3 scripts/build_huiyang_lexicon.py                  # 全量重建運行時精簡表與標準表
-python3 scripts/build_huiyang_lexicon.py --standard-only  # 僅匯出 data/standard/ 10 欄／7 欄標準 TSV
+python3 scripts/build_huiyang_lexicon.py                  # Clean-Room 全量重建（讀取 upstream/nl_n_onset_chars.txt）
+python3 scripts/build_huiyang_lexicon.py --standard-only  # 僅自 Layer-1 原表匯出 data/standard/ 10 欄／7 欄標準 TSV
+python3 scripts/build_huiyang_lexicon.py --refresh-nl-cache  # 連同 MCPDict 與《廣韻》重算泥來快取
 python3 scripts/export_spec_vectors.py
+python3 scripts/eval_g2p_benchmark.py                     # 60 句凍結基準與連續語料覆蓋率評測
 ```
 
 > `data/huiyang_{chars,words}.tsv` 維持精簡兩欄格式供 Python／JS／Rust 零膨脹內嵌；`data/standard/惠陽標準_{chars,words}.tsv` 為帶表頭、與 `Hakka-Char-Tables`／`Hakka-Word-Tables` 同構的 10 欄／7 欄標準表（含 `字形`、`UCODE`、`聲母／韻母／聲調`、`音標`、`字數`、`類型`、`來源`、`註釋`），供 `rime-hakka` 等下游編譯器統一讀取。
