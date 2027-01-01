@@ -16,7 +16,7 @@ const packageJson = JSON.parse(
 
 test("package.json declares the expected npm metadata", () => {
   assert.equal(packageJson.name, "to-hakka");
-  assert.equal(packageJson.version, "0.2.0");
+  assert.equal(packageJson.version, "0.2.1");
   assert.equal(packageJson.type, "module");
   assert.equal(packageJson.license, "MIT");
   assert.equal(packageJson.main, "./src/index.js");
@@ -107,8 +107,8 @@ test("TypeScript declarations cover the public API", () => {
 
 test("package self-reference resolves through the exports map", async () => {
   const module = await import("to-hakka");
-  assert.equal(module.VERSION, "0.2.0");
-  assert.equal(module.default.VERSION, "0.2.0");
+  assert.equal(module.VERSION, "0.2.1");
+  assert.equal(module.default.VERSION, "0.2.1");
   assert.equal(module.getHakka("𠊎"), "ngai2");
   assert.equal(module.default.getHakka("𠊎"), "ngai2");
   assert.equal(typeof module.hppToIpa, "function");

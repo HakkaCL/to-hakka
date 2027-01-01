@@ -18,7 +18,7 @@ from to_hakka.converter import (
 )
 from to_hakka.ipa import HUIYANG_TONE_VALUES, apply_nl_fuzzy, hpp_to_ipa, strip_tone
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 __all__ = [
     "HUIYANG_TONE_VALUES",

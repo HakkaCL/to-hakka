@@ -105,7 +105,7 @@ export declare const HUIYANG_TONE_VALUES: Readonly<
 >;
 
 /** Package version. */
-export declare const VERSION: "0.2.0";
+export declare const VERSION: "0.2.1";
 
 /** Remove trailing H++ tone/sandhi digits from a syllable. */
 export declare function stripTone(syllable: string): string;

@@ -1,6 +1,6 @@
 {
   "name": "to-hakka",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Chinese text to Standard Huiyang Hakka romanization (H++) and IPA.",
   "type": "module",
   "license": "MIT",

@@ -76,7 +76,7 @@ ToHakkaAPI.getHakka("𠊎係客家人");
 | `customize(entries)` | `ToHakka` | New converter with custom word/character entries. |
 | `hppToIpa(syllable, toneStyle?)` | `string` | Convert one H++ syllable to IPA. |
 | `HUIYANG_TONE_VALUES` | `Readonly<Record<string, string>>` | Tone class to tone value mapping (`1 -> "44"`, etc.). |
-| `VERSION` | `string` | Package version (`0.2.0`). |
+| `VERSION` | `string` | Package version (`0.2.1`). |
 | `ToHakka` | `class` | Converter class for custom tables and reusable instances. |
 
 All result pairs and candidate arrays follow input code points, so astral
@@ -182,7 +182,7 @@ to-hakka "日頭月光" --json
 | `--format ipa-value` | IPA with superscript tone values. |
 | `--format ipa-chao` | IPA with Chao tone letters. |
 | `--json` | Emit the per-character token list as JSON. |
-| `--version` | Print `to-hakka 0.2.0`. |
+| `--version` | Print `to-hakka 0.2.1`. |
 | `--help` | Print usage information. |
 
 ## TypeScript
