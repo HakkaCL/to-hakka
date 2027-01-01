@@ -115,4 +115,5 @@ python3 scripts/eval_g2p_benchmark.py                     # 60 句凍結基準�
 ## 授權
 
 - **程式碼**：[MIT License](LICENSE)
-- **內置詞庫資料**：詳見 [NOTICE.md](NOTICE.md)
+- **內置字詞表資料**：[CC BY 4.0](LICENSE-DATA)
+- **上游資料來源與授權**：詳見 [NOTICE.md](NOTICE.md)
